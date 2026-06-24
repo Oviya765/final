@@ -1,2 +1,27 @@
 2026-06-25 01:45:28.682 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
 2026-06-25 01:50:09.829 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:53:11.352 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:53:51.855 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:54:20.378 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:54:35.786 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:54:56.047 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:55:11.614 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:55:28.556 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:55:44.816 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:56:04.763 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:56:16.070 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:56:27.092 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:56:36.695 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:56:48.437 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:57:11.496 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:57:22.570 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-25 01:59:17.994 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-25 01:59:18.007 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-25 01:59:18.049 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-25 01:59:18.052 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-25 01:59:18.278 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-25 01:59:18.283 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-25 01:59:18.335 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-25 01:59:18.339 [main] WARN  c.H.service.AuthService - Authentication failed: User not found for email: john.doe@example.com
+2026-06-25 01:59:18.422 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-25 01:59:18.426 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
