@@ -1,0 +1,198 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > InventoryController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.controller</a>
+</div>
+
+<h1>Coverage Summary for Class: InventoryController (com.HospitalManagement.controller)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">InventoryController</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (2/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.1%
+  </span>
+  <span class="absValue">
+    (3/13)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">InventoryController$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (2/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.1%
+  </span>
+  <span class="absValue">
+    (3/13)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.controller;
+&nbsp;
+&nbsp;import com.HospitalManagement.requestdto.PharmacyRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.InventoryResponseDto;
+&nbsp;import com.HospitalManagement.responsedto.StockSummaryResponseDto;
+&nbsp;import com.HospitalManagement.service.InventoryService;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.security.access.prepost.PreAuthorize;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/api/v1/pharmacist/inventory&quot;)
+&nbsp;@PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;public class InventoryController {
+&nbsp;
+&nbsp;    private final InventoryService inventoryService;
+&nbsp;
+<b class="fc">&nbsp;    public InventoryController(InventoryService inventoryService) {</b>
+<b class="fc">&nbsp;        this.inventoryService = inventoryService;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping
+&nbsp;    public List&lt;InventoryResponseDto&gt; getAllInventory() {
+<b class="fc">&nbsp;        return inventoryService.getAllInventory();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/{inventoryId}&quot;)
+&nbsp;    public InventoryResponseDto getInventoryItemById(@PathVariable Long inventoryId) {
+<b class="nc">&nbsp;        return inventoryService.getInventoryItemById(inventoryId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/medication/{medicationId}&quot;)
+&nbsp;    public List&lt;InventoryResponseDto&gt; getInventoryByMedication(@PathVariable Long medicationId) {
+<b class="nc">&nbsp;        return inventoryService.getInventoryByMedication(medicationId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/summary&quot;)
+&nbsp;    public List&lt;StockSummaryResponseDto&gt; getStockSummary() {
+<b class="nc">&nbsp;        return inventoryService.getStockSummary();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/low-stock&quot;)
+&nbsp;    public List&lt;StockSummaryResponseDto&gt; getLowStock(@RequestParam(required = false) Integer threshold) {
+<b class="nc">&nbsp;        return inventoryService.getLowStock(threshold);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/expiring&quot;)
+&nbsp;    public List&lt;InventoryResponseDto&gt; getExpiringInventory(@RequestParam(required = false) Integer days) {
+<b class="nc">&nbsp;        return inventoryService.getExpiringInventory(days);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/expired&quot;)
+&nbsp;    public List&lt;InventoryResponseDto&gt; getExpiredInventory() {
+<b class="nc">&nbsp;        return inventoryService.getExpiredInventory();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping
+&nbsp;    @ResponseStatus(HttpStatus.CREATED)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public InventoryResponseDto createInventoryItem(@RequestBody PharmacyRequestDto request) {
+<b class="nc">&nbsp;        return inventoryService.createInventoryItem(request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{inventoryId}&quot;)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public InventoryResponseDto updateInventoryItem(@PathVariable Long inventoryId, @RequestBody PharmacyRequestDto request) {
+<b class="nc">&nbsp;        return inventoryService.updateInventoryItem(inventoryId, request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping(&quot;/{inventoryId}/adjust&quot;)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public InventoryResponseDto adjustStock(@PathVariable Long inventoryId, @RequestBody PharmacyRequestDto request) {
+<b class="nc">&nbsp;        return inventoryService.adjustStock(inventoryId, request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @DeleteMapping(&quot;/{inventoryId}&quot;)
+&nbsp;    @ResponseStatus(HttpStatus.NO_CONTENT)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public void deleteInventoryItem(@PathVariable Long inventoryId) {
+<b class="nc">&nbsp;        inventoryService.deleteInventoryItem(inventoryId);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,352 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PatientService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.service</a>
+</div>
+
+<h1>Coverage Summary for Class: PatientService (com.HospitalManagement.service)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PatientService</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (12/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    19.2%
+  </span>
+  <span class="absValue">
+    (5/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75.2%
+  </span>
+  <span class="absValue">
+    (76/101)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PatientService$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (12/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    19.2%
+  </span>
+  <span class="absValue">
+    (5/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75.2%
+  </span>
+  <span class="absValue">
+    (76/101)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.service;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Locale;
+&nbsp;import java.util.UUID;
+&nbsp;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;import org.springframework.transaction.annotation.Transactional;
+&nbsp;import org.springframework.web.server.ResponseStatusException;
+&nbsp;
+&nbsp;import com.HospitalManagement.entity.Patient;
+&nbsp;import com.HospitalManagement.enums.Roles;
+&nbsp;import com.HospitalManagement.repository.PatientRepository;
+&nbsp;import com.HospitalManagement.requestdto.PatientRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.PatientResponseDto;
+&nbsp;
+&nbsp;import lombok.RequiredArgsConstructor;
+&nbsp;
+&nbsp;@Service
+&nbsp;@RequiredArgsConstructor
+&nbsp;@Transactional(readOnly = true)
+&nbsp;public class PatientService {
+&nbsp;
+<b class="fc">&nbsp;    private static final Logger logger = LoggerFactory.getLogger(PatientService.class);</b>
+&nbsp;    private static final String ACTIVE = &quot;ACTIVE&quot;;
+&nbsp;
+&nbsp;    private final PatientRepository patientRepository;
+&nbsp;    private final AuthService authService;
+&nbsp;
+&nbsp;    public List&lt;PatientResponseDto&gt; getAllPatients() {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching all patients from registry&quot;);</b>
+<b class="fc">&nbsp;        List&lt;PatientResponseDto&gt; patients = patientRepository.findAll()</b>
+<b class="fc">&nbsp;                .stream()</b>
+<b class="fc">&nbsp;                .map(this::toResponseDto)</b>
+<b class="fc">&nbsp;                .toList();</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved {} patients from registry&quot;, patients.size());</b>
+<b class="fc">&nbsp;        return patients;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public PatientResponseDto getPatientById(Long id) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching patient with ID: {}&quot;, id);</b>
+<b class="fc">&nbsp;        PatientResponseDto patient = toResponseDto(findPatient(id));</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved patient - ID: {}, MRN: {}&quot;, id, patient.mrn());</b>
+<b class="fc">&nbsp;        return patient;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public PatientResponseDto getPatientByMrn(String mrn) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching patient with MRN: {}&quot;, mrn);</b>
+<b class="fc">&nbsp;        Patient patient = patientRepository.findByMrn(mrn.trim().toUpperCase(Locale.ROOT))</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Patient not found with MRN: &quot; + mrn));</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved patient - MRN: {}, Name: {}&quot;, mrn, patient.getName());</b>
+<b class="fc">&nbsp;        return toResponseDto(patient);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public PatientResponseDto getMyProfile() {
+<b class="nc">&nbsp;        var currentUser = authService.getAuthenticatedUser();</b>
+<b class="nc">&nbsp;        logger.debug(&quot;Fetching patient profile for authenticated user: {}&quot;, currentUser.getEmail());</b>
+&nbsp;
+<b class="nc">&nbsp;        Patient patient = null;</b>
+<b class="nc">&nbsp;        if (currentUser.getEmail() != null &amp;&amp; !currentUser.getEmail().isBlank()) {</b>
+<b class="nc">&nbsp;            patient = patientRepository.findLatestActiveByContactEmail(currentUser.getEmail().trim())</b>
+<b class="nc">&nbsp;                    .orElse(null);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (patient == null</b>
+<b class="nc">&nbsp;                &amp;&amp; currentUser.getRole() != Roles.PATIENT</b>
+<b class="nc">&nbsp;                &amp;&amp; currentUser.getPhone() != null</b>
+<b class="nc">&nbsp;                &amp;&amp; !currentUser.getPhone().isBlank()) {</b>
+<b class="nc">&nbsp;            patient = patientRepository.findFirstByPrimaryContactAndStatus(currentUser.getPhone().trim(), ACTIVE)</b>
+<b class="nc">&nbsp;                    .orElse(null);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (patient == null) {</b>
+<b class="nc">&nbsp;            throw new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Patient profile not found for current user&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        logger.info(&quot;Retrieved patient profile - User: {}, MRN: {}&quot;, currentUser.getEmail(), patient.getMrn());</b>
+<b class="nc">&nbsp;        return toResponseDto(patient);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional
+&nbsp;    public PatientResponseDto registerPatient(PatientRequestDto request) {
+<b class="fc">&nbsp;        logger.info(&quot;Starting patient registration - Name: {}&quot;, request.name());</b>
+<b class="fc">&nbsp;        Patient patient = new Patient();</b>
+<b class="fc">&nbsp;        patient.setMrn(resolveMrn());</b>
+<b class="fc">&nbsp;        patient.setName(request.name().trim());</b>
+<b class="fc">&nbsp;        patient.setDob(request.dob());</b>
+<b class="fc">&nbsp;        patient.setGender(request.gender().trim().toUpperCase(Locale.ROOT));</b>
+<b class="fc">&nbsp;        patient.setContactInfoJson(request.contactInfoJson());</b>
+<b class="fc">&nbsp;        patient.setAddressJson(request.addressJson());</b>
+<b class="fc">&nbsp;        patient.setPrimaryContact(request.primaryContact().trim());</b>
+<b class="fc">&nbsp;        patient.setInsuranceId(blankToNull(request.insuranceId()));</b>
+<b class="fc">&nbsp;        patient.setStatus(resolveStatus(request.status(), ACTIVE));</b>
+&nbsp;
+<b class="fc">&nbsp;        Patient savedPatient = patientRepository.save(patient);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully registered patient - ID: {}, MRN: {}&quot;, savedPatient.getPatientId(), savedPatient.getMrn());</b>
+<b class="fc">&nbsp;        return toResponseDto(savedPatient);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional
+&nbsp;    public PatientResponseDto updatePatient(Long id, PatientRequestDto request) {
+<b class="fc">&nbsp;        logger.info(&quot;Starting patient update - ID: {}&quot;, id);</b>
+<b class="fc">&nbsp;        Patient patient = findPatient(id);</b>
+&nbsp;
+&nbsp;//        if (request.mrn() != null &amp;&amp; !request.mrn().isBlank() &amp;&amp; !request.mrn().equalsIgnoreCase(patient.getMrn())) {
+&nbsp;//            if (patientRepository.existsByMrn(request.mrn().trim().toUpperCase(Locale.ROOT))) {
+&nbsp;//                logger.warn(&quot;Attempted to update patient MRN to existing value - ID: {}, MRN: {}&quot;, id, request.mrn());
+&nbsp;//                throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;MRN already exists: &quot; + request.mrn());
+&nbsp;//            }
+&nbsp;//            patient.setMrn(request.mrn().trim().toUpperCase(Locale.ROOT));
+&nbsp;//        }
+&nbsp;
+<b class="fc">&nbsp;        patient.setName(request.name().trim());</b>
+<b class="fc">&nbsp;        patient.setDob(request.dob());</b>
+<b class="fc">&nbsp;        patient.setGender(request.gender().trim().toUpperCase(Locale.ROOT));</b>
+<b class="fc">&nbsp;        patient.setContactInfoJson(request.contactInfoJson());</b>
+<b class="fc">&nbsp;        patient.setAddressJson(request.addressJson());</b>
+<b class="fc">&nbsp;        patient.setPrimaryContact(request.primaryContact().trim());</b>
+<b class="fc">&nbsp;        patient.setInsuranceId(blankToNull(request.insuranceId()));</b>
+<b class="fc">&nbsp;        patient.setStatus(resolveStatus(request.status(), patient.getStatus()));</b>
+&nbsp;
+<b class="fc">&nbsp;        Patient updatedPatient = patientRepository.save(patient);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully updated patient - ID: {}, MRN: {}&quot;, id, updatedPatient.getMrn());</b>
+<b class="fc">&nbsp;        return toResponseDto(updatedPatient);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional
+&nbsp;    public void deactivatePatient(Long id) {
+<b class="fc">&nbsp;        logger.info(&quot;Starting patient deactivation - ID: {}&quot;, id);</b>
+<b class="fc">&nbsp;        Patient patient = findPatient(id);</b>
+<b class="fc">&nbsp;        patient.deactivate();</b>
+<b class="fc">&nbsp;        patientRepository.save(patient);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully deactivated patient - ID: {}, MRN: {}&quot;, id, patient.getMrn());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Patient findPatient(Long id) {
+<b class="fc">&nbsp;        logger.debug(&quot;Looking up patient by ID: {}&quot;, id);</b>
+<b class="fc">&nbsp;        Patient patient = patientRepository.findById(id)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Patient not found with id: &quot; + id));</b>
+<b class="fc">&nbsp;        logger.debug(&quot;Found patient - ID: {}, MRN: {}&quot;, id, patient.getMrn());</b>
+<b class="fc">&nbsp;        return patient;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;//    private String resolveMrn(String requestedMrn) {
+&nbsp;//        if (requestedMrn != null &amp;&amp; !requestedMrn.isBlank()) {
+&nbsp;//            String mrn = requestedMrn.trim().toUpperCase(Locale.ROOT);
+&nbsp;//            logger.debug(&quot;Validating requested MRN: {}&quot;, mrn);
+&nbsp;//            if (patientRepository.existsByMrn(mrn)) {
+&nbsp;//                logger.warn(&quot;MRN conflict detected: {}&quot;, mrn);
+&nbsp;//                throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;MRN already exists: &quot; + mrn);
+&nbsp;//            }
+&nbsp;//            logger.debug(&quot;MRN validated successfully: {}&quot;, mrn);
+&nbsp;//            return mrn;
+&nbsp;//        }
+&nbsp;//
+&nbsp;//        logger.debug(&quot;Generating new MRN&quot;);
+&nbsp;//        String mrn;
+&nbsp;//        do {
+&nbsp;//            mrn = &quot;MRN-&quot; + UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
+&nbsp;//        } while (patientRepository.existsByMrn(mrn));
+&nbsp;//        logger.debug(&quot;Generated unique MRN: {}&quot;, mrn);
+&nbsp;//        return mrn;
+&nbsp;//    }
+&nbsp;public PatientResponseDto getPatientByEmail(String email) {
+<b class="nc">&nbsp;    logger.debug(&quot;Fetching patient with email: {}&quot;, email);</b>
+<b class="nc">&nbsp;    Patient patient = patientRepository.findLatestActiveByContactEmail(email.trim())</b>
+<b class="nc">&nbsp;            .orElse(null);</b>
+<b class="nc">&nbsp;    if (patient == null) {</b>
+<b class="nc">&nbsp;        logger.info(&quot;No patient found with email: {}&quot;, email);</b>
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+<b class="nc">&nbsp;    logger.info(&quot;Retrieved patient for email: {} - ID: {}, MRN: {}&quot;, email, patient.getPatientId(), patient.getMrn());</b>
+<b class="nc">&nbsp;    return toResponseDto(patient);</b>
+&nbsp;}
+&nbsp;
+&nbsp;    private String resolveMrn() {
+&nbsp;        String mrn;
+&nbsp;        do {
+<b class="fc">&nbsp;            mrn = &quot;MRN-&quot; + UUID.randomUUID()</b>
+<b class="fc">&nbsp;                    .toString()</b>
+<b class="fc">&nbsp;                    .substring(0, 8)</b>
+<b class="fc">&nbsp;                    .toUpperCase(Locale.ROOT);</b>
+<b class="pc">&nbsp;        } while (patientRepository.existsByMrn(mrn));</b>
+<b class="fc">&nbsp;        return mrn;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private String resolveStatus(String requestedStatus, String fallback) {
+<b class="pc">&nbsp;        if (requestedStatus == null || requestedStatus.isBlank()) {</b>
+<b class="nc">&nbsp;            return fallback;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return requestedStatus.trim().toUpperCase(Locale.ROOT);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private String blankToNull(String value) {
+<b class="pc">&nbsp;        return value == null || value.isBlank() ? null : value.trim();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private PatientResponseDto toResponseDto(Patient patient) {
+<b class="fc">&nbsp;        return new PatientResponseDto(</b>
+<b class="fc">&nbsp;                patient.getPatientId(),</b>
+<b class="fc">&nbsp;                patient.getMrn(),</b>
+<b class="fc">&nbsp;                patient.getName(),</b>
+<b class="fc">&nbsp;                patient.getDob(),</b>
+<b class="fc">&nbsp;                patient.getGender(),</b>
+<b class="fc">&nbsp;                patient.getContactInfoJson(),</b>
+<b class="fc">&nbsp;                patient.getAddressJson(),</b>
+<b class="fc">&nbsp;                patient.getPrimaryContact(),</b>
+<b class="fc">&nbsp;                patient.getInsuranceId(),</b>
+<b class="fc">&nbsp;                patient.getStatus(),</b>
+<b class="fc">&nbsp;                patient.getCreatedAt(),</b>
+<b class="fc">&nbsp;                patient.getUpdatedAt()</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

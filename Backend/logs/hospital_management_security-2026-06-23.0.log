@@ -1,0 +1,228 @@
+2026-06-21 10:55:28.668 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 10:57:01.892 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting to register new user with email: yakshini@gmail.com
+2026-06-21 10:57:02.102 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User registered successfully - Name: Yakshini, Email: yakshini@gmail.com, Phone: 8987564321, Role: PATIENT
+2026-06-21 10:57:12.634 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: yakshini@gmail.com
+2026-06-21 10:57:13.026 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: yakshini@gmail.com, Role: PATIENT
+2026-06-21 10:59:24.094 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-21 10:59:24.336 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-21 11:00:48.072 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-21 11:00:48.327 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-21 11:25:20.745 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 11:40:34.510 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-21 11:40:34.878 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-21 11:40:54.301 [http-nio-8081-exec-3] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-21 11:40:54.415 [http-nio-8081-exec-3] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: sangu@clinicflow.com
+2026-06-21 11:40:59.340 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-21 11:40:59.559 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-21 11:46:44.712 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 11:50:44.463 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: nisha.kapoor@clinicflow.com
+2026-06-21 11:50:44.866 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: nisha.kapoor@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-21 11:51:44.356 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - Attempting authentication for user with email: yakshini@gmail.com
+2026-06-21 11:51:44.590 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - User authenticated successfully - Email: yakshini@gmail.com, Role: PATIENT
+2026-06-21 11:52:17.949 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-21 11:52:18.187 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-21 11:53:30.055 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-21 11:53:30.303 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-21 11:53:55.254 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-21 11:53:55.485 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-21 11:54:21.640 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: yakshini@gmail.com
+2026-06-21 11:54:21.867 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: yakshini@gmail.com, Role: PATIENT
+2026-06-21 11:54:38.636 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-21 11:54:38.864 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-21 11:54:53.844 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-21 11:54:54.073 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-21 12:33:36.673 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-21 12:33:36.927 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-21 20:32:16.504 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:18.518 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:20.174 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:21.423 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:22.569 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:23.767 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:24.871 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:25.868 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:26.881 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:27.827 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:29.176 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 20:32:31.132 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 20:32:31.137 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 20:32:31.137 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 20:32:31.143 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 20:32:31.143 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 20:32:31.147 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 20:32:31.147 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:24:55.990 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:24:57.343 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:24:58.301 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:24:59.034 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:24:59.850 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:00.436 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:00.944 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:01.518 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:02.055 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:02.593 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:03.322 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:25:09.710 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:25:09.710 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 21:25:09.717 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:25:09.717 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 21:25:09.717 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:25:09.717 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 21:25:09.717 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:25:09.725 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:26:35.038 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:26:37.340 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:28:41.584 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:27.492 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:28.900 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:30.488 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:31.137 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:31.837 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:32.382 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:32.900 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:33.488 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:33.996 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:34.488 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:35.205 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:29:40.587 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:29:40.587 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 21:29:40.597 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:29:40.597 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 21:29:40.597 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:29:40.597 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 21:29:40.603 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:29:40.603 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:31:06.300 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:07.749 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:08.913 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:09.563 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:10.356 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:10.955 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:11.452 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:12.016 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:12.504 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:12.992 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:13.740 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:31:18.898 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:31:18.898 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 21:31:18.907 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:31:18.907 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 21:31:18.908 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:31:18.908 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 21:31:18.908 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:31:18.908 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:35:30.367 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:32.086 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:33.487 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:34.249 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:35.150 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:35.914 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:36.521 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:37.207 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:37.805 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:38.349 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:39.160 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:35:44.392 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:35:44.392 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 21:35:44.412 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:35:44.412 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 21:35:44.412 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:35:44.412 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 21:35:44.412 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:35:44.412 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:38:10.363 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:13.599 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:14.512 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:15.983 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:16.766 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:17.411 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:18.040 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:18.659 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:19.741 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:20.415 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 21:38:20.599 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:38:20.600 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 21:38:20.604 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:38:20.605 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 21:38:20.613 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 21:38:20.615 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 21:38:20.619 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 21:38:20.620 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 21:38:21.273 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:33.509 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:36.897 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:38.073 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:40.665 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:41.628 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:42.410 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:43.265 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:44.407 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:46.165 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:46.964 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:47.059 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:23:47.258 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 22:23:47.260 [main] INFO  c.H.service.AuthService - User authenticated successfully - Email: john.doe@example.com, Role: PATIENT
+2026-06-21 22:23:47.260 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 22:23:47.260 [main] WARN  c.H.service.AuthService - Registration failed: User already exists with email: john.doe@example.com
+2026-06-21 22:23:47.269 [main] INFO  c.H.service.AuthService - Attempting authentication for user with email: john.doe@example.com
+2026-06-21 22:23:47.272 [main] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: john.doe@example.com
+2026-06-21 22:23:47.274 [main] INFO  c.H.service.AuthService - Attempting to register new user with email: john.doe@example.com
+2026-06-21 22:23:47.274 [main] INFO  c.H.service.AuthService - User registered successfully - Name: John Doe, Email: john.doe@example.com, Phone: 1234567890, Role: PATIENT
+2026-06-21 22:23:48.191 [main] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-21 22:25:38.799 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-21 22:25:39.170 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-23 00:55:12.256 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 01:12:36.160 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: admin@clinicflow.com
+2026-06-23 01:23:01.998 [http-nio-8081-exec-8] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: admin@clinicflow.com
+2026-06-23 01:33:40.446 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: admin@clinicflow.com
+2026-06-23 01:34:18.530 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: admin@clinicflow.com, Role: ADMIN
+2026-06-23 01:48:07.707 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting to register new user with email: sina@gmail.com
+2026-06-23 01:48:12.185 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User registered successfully - Name: sina, Email: sina@gmail.com, Phone: 6543216666, Role: PATIENT
+2026-06-23 20:30:44.616 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 20:36:42.862 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@clinicflow.com
+2026-06-23 20:36:52.983 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-23 20:38:02.991 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 21:14:53.262 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 21:15:58.631 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 21:18:36.271 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 21:23:19.606 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 21:23:23.156 [http-nio-8081-exec-2] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 22:39:41.060 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting to register new user with email: sriram@gmail.com
+2026-06-23 22:39:43.153 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User registered successfully - Name: Sriram, Email: sriram@gmail.com, Phone: 9876556789, Role: PATIENT
+2026-06-23 22:40:06.899 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: sriram@gmail.com
+2026-06-23 22:40:07.696 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: sriram@gmail.com, Role: PATIENT
+2026-06-23 22:46:03.408 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: selva@clinicflow.com
+2026-06-23 22:46:06.045 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: selva@clinicflow.com, Role: CLINICIAN
+2026-06-23 22:48:26.125 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 22:51:33.080 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@clinicflow.com
+2026-06-23 22:51:34.135 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-23 23:07:01.508 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: selva@clinicflow.com
+2026-06-23 23:07:02.393 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: selva@clinicflow.com, Role: CLINICIAN
+2026-06-23 23:08:06.547 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@clinicflow.com
+2026-06-23 23:08:07.693 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-23 23:15:01.889 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 23:17:33.434 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 23:33:42.315 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 23:39:01.423 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-23 23:49:54.682 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:49:55.637 [http-nio-8081-exec-9] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:50:00.421 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:50:01.335 [http-nio-8081-exec-10] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:50:58.414 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:50:59.821 [http-nio-8081-exec-4] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:51:04.724 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:51:05.851 [http-nio-8081-exec-7] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:51:37.399 [http-nio-8081-exec-3] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:51:38.704 [http-nio-8081-exec-3] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:51:54.344 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:51:55.473 [http-nio-8081-exec-5] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: ram@gmail.com
+2026-06-23 23:52:29.626 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: selva@gmail.com
+2026-06-23 23:52:30.395 [http-nio-8081-exec-8] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: selva@gmail.com
+2026-06-23 23:52:42.718 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: selva@clinicflow.com
+2026-06-23 23:52:48.176 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: selva@clinicflow.com, Role: CLINICIAN
+2026-06-23 23:55:50.609 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: selva@clinicflow.com
+2026-06-23 23:55:51.558 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: selva@clinicflow.com, Role: CLINICIAN
+2026-06-23 23:56:35.015 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: sriram@gmail.com
+2026-06-23 23:56:36.613 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: sriram@gmail.com, Role: PATIENT
+2026-06-23 23:58:42.185 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: ram@gmail.com
+2026-06-23 23:58:43.166 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: ram@gmail.com, Role: PATIENT

@@ -1,0 +1,403 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > InvoiceService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.service</a>
+</div>
+
+<h1>Coverage Summary for Class: InvoiceService (com.HospitalManagement.service)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">InvoiceService</td>
+<td class="coverageStat">
+  <span class="percent">
+    77.8%
+  </span>
+  <span class="absValue">
+    (14/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    34.1%
+  </span>
+  <span class="absValue">
+    (15/44)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.8%
+  </span>
+  <span class="absValue">
+    (89/144)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">InvoiceService$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    77.8%
+  </span>
+  <span class="absValue">
+    (14/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    34.1%
+  </span>
+  <span class="absValue">
+    (15/44)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.8%
+  </span>
+  <span class="absValue">
+    (89/144)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.service;
+&nbsp;
+&nbsp;import com.HospitalManagement.entity.Encounter;
+&nbsp;import com.HospitalManagement.entity.Invoice;
+&nbsp;import com.HospitalManagement.entity.Patient;
+&nbsp;import com.HospitalManagement.entity.ServiceItem;
+&nbsp;import com.HospitalManagement.entity.Payment;
+&nbsp;import com.HospitalManagement.enums.InvoiceStatus;
+&nbsp;import com.HospitalManagement.exception.ResourceNotFoundException;
+&nbsp;import com.HospitalManagement.repository.EncounterRepository;
+&nbsp;import com.HospitalManagement.repository.InvoiceRepository;
+&nbsp;import com.HospitalManagement.repository.PatientRepository;
+&nbsp;import com.HospitalManagement.repository.PaymentRepository;
+&nbsp;import com.HospitalManagement.repository.ServiceItemRepository;
+&nbsp;import com.HospitalManagement.requestdto.InvoiceRequestDto;
+&nbsp;import com.HospitalManagement.requestdto.InvoiceServiceItemRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.InvoiceResponseDto;
+&nbsp;import java.time.LocalDateTime;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import lombok.RequiredArgsConstructor;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;import org.springframework.transaction.annotation.Transactional;
+&nbsp;
+&nbsp;@Service
+&nbsp;@RequiredArgsConstructor
+&nbsp;@Transactional
+&nbsp;public class InvoiceService {
+&nbsp;
+<b class="fc">&nbsp;    private static final Logger logger = LoggerFactory.getLogger(InvoiceService.class);</b>
+&nbsp;
+&nbsp;    // Fixed tax rate applied to every invoice subtotal (10%). This is enforced
+&nbsp;    // server-side so it cannot be changed/overridden by the client.
+&nbsp;    private static final double TAX_RATE = 0.10;
+&nbsp;
+&nbsp;    private final InvoiceRepository invoiceRepository;
+&nbsp;    private final PatientRepository patientRepository;
+&nbsp;    private final EncounterRepository encounterRepository;
+&nbsp;    private final ServiceItemRepository serviceItemRepository;
+&nbsp;    private final PaymentRepository paymentRepository;
+&nbsp;
+&nbsp;    public InvoiceResponseDto createInvoice(InvoiceRequestDto requestDto) {
+<b class="fc">&nbsp;        logger.info(&quot;Creating invoice - Patient ID: {}, Amount: {}&quot;, requestDto.patientId(), requestDto.totalAmount());</b>
+&nbsp;
+&nbsp;        // Validate: Check if encounter already has an invoice
+<b class="pc">&nbsp;        if (requestDto.encounterId() != null) {</b>
+<b class="fc">&nbsp;            Invoice existingInvoice = invoiceRepository.findByEncounterEncounterId(requestDto.encounterId());</b>
+<b class="pc">&nbsp;            if (existingInvoice != null) {</b>
+<b class="nc">&nbsp;                logger.warn(&quot;Attempted to create duplicate invoice for encounter - Encounter ID: {}, Existing Invoice ID: {}&quot;,</b>
+<b class="nc">&nbsp;                        requestDto.encounterId(), existingInvoice.getInvoiceId());</b>
+<b class="nc">&nbsp;                throw new IllegalStateException(</b>
+&nbsp;                        &quot;An invoice already exists for this encounter. &quot; +
+<b class="nc">&nbsp;                                &quot;Encounter ID: &quot; + requestDto.encounterId() +</b>
+<b class="nc">&nbsp;                                &quot;, Existing Invoice ID: &quot; + existingInvoice.getInvoiceId()</b>
+&nbsp;                );
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Patient patient = findPatient(requestDto.patientId());</b>
+<b class="pc">&nbsp;        Encounter encounter = requestDto.encounterId() == null ? null : findEncounter(requestDto.encounterId());</b>
+<b class="fc">&nbsp;        Invoice invoice = new Invoice();</b>
+<b class="fc">&nbsp;        fillInvoice(invoice, requestDto, patient, encounter);</b>
+<b class="fc">&nbsp;        invoice.setIssuedAt(LocalDateTime.now());</b>
+<b class="pc">&nbsp;        invoice.setDueDate(requestDto.dueDate() == null ? LocalDateTime.now().plusDays(1) : requestDto.dueDate());</b>
+<b class="fc">&nbsp;        invoice.setStatus(InvoiceStatus.UNPAID);</b>
+<b class="fc">&nbsp;        Invoice savedInvoice = invoiceRepository.save(invoice);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully created invoice - ID: {}, Amount: {}&quot;, savedInvoice.getInvoiceId(), requestDto.totalAmount());</b>
+<b class="fc">&nbsp;        return toResponse(savedInvoice);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public InvoiceResponseDto updateInvoice(Long invoiceId, InvoiceRequestDto requestDto) {
+<b class="nc">&nbsp;        logger.info(&quot;Updating invoice - ID: {}&quot;, invoiceId);</b>
+<b class="nc">&nbsp;        Invoice invoice = findInvoice(invoiceId);</b>
+<b class="nc">&nbsp;        Patient patient = findPatient(requestDto.patientId());</b>
+<b class="nc">&nbsp;        Encounter encounter = requestDto.encounterId() == null ? null : findEncounter(requestDto.encounterId());</b>
+<b class="nc">&nbsp;        fillInvoice(invoice, requestDto, patient, encounter);</b>
+<b class="nc">&nbsp;        if (requestDto.issuedAt() != null) {</b>
+<b class="nc">&nbsp;            invoice.setIssuedAt(requestDto.issuedAt());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (requestDto.dueDate() != null) {</b>
+<b class="nc">&nbsp;            invoice.setDueDate(requestDto.dueDate());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (requestDto.status() != null &amp;&amp; !requestDto.status().isBlank()) {</b>
+<b class="nc">&nbsp;            invoice.setStatus(InvoiceStatus.valueOf(requestDto.status().toUpperCase()));</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        Invoice updatedInvoice = invoiceRepository.save(invoice);</b>
+<b class="nc">&nbsp;        logger.info(&quot;Successfully updated invoice - ID: {}&quot;, invoiceId);</b>
+<b class="nc">&nbsp;        return toResponse(updatedInvoice);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void deleteInvoice(Long invoiceId) {
+<b class="fc">&nbsp;        logger.info(&quot;Deleting invoice - ID: {}&quot;, invoiceId);</b>
+<b class="fc">&nbsp;        Invoice invoice = findInvoice(invoiceId);</b>
+<b class="fc">&nbsp;        List&lt;Payment&gt; payments = paymentRepository.findByInvoiceInvoiceId(invoiceId);</b>
+<b class="pc">&nbsp;        if (payments != null &amp;&amp; !payments.isEmpty()) {</b>
+<b class="nc">&nbsp;            logger.info(&quot;Deleting {} associated payments for invoice ID: {}&quot;, payments.size(), invoiceId);</b>
+<b class="nc">&nbsp;            paymentRepository.deleteAll(payments);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        invoiceRepository.delete(invoice);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully deleted invoice - ID: {}&quot;, invoiceId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public InvoiceResponseDto getInvoice(Long invoiceId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching invoice by ID: {}&quot;, invoiceId);</b>
+<b class="fc">&nbsp;        InvoiceResponseDto invoice = toResponse(findInvoice(invoiceId));</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved invoice - ID: {}, Amount: {}&quot;, invoiceId, invoice.totalAmount());</b>
+<b class="fc">&nbsp;        return invoice;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public Invoice getInvoiceEntity(Long invoiceId) {
+<b class="nc">&nbsp;        logger.debug(&quot;Fetching invoice entity by ID: {}&quot;, invoiceId);</b>
+<b class="nc">&nbsp;        Invoice invoice = findInvoice(invoiceId);</b>
+<b class="nc">&nbsp;        logger.debug(&quot;Retrieved invoice entity - ID: {}&quot;, invoiceId);</b>
+<b class="nc">&nbsp;        return invoice;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public List&lt;InvoiceResponseDto&gt; getAllInvoices() {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching all invoices&quot;);</b>
+<b class="fc">&nbsp;        List&lt;Invoice&gt; invoices = invoiceRepository.findAll();</b>
+<b class="fc">&nbsp;        List&lt;InvoiceResponseDto&gt; response = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        for (Invoice invoice : invoices) {</b>
+<b class="fc">&nbsp;            response.add(toResponse(invoice));</b>
+&nbsp;        }
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved {} invoices&quot;, response.size());</b>
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public List&lt;InvoiceResponseDto&gt; getPatientInvoices(Long patientId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching invoices for patient ID: {}&quot;, patientId);</b>
+<b class="fc">&nbsp;        findPatient(patientId);</b>
+<b class="fc">&nbsp;        List&lt;Invoice&gt; invoices = invoiceRepository.findByPatientPatientId(patientId);</b>
+<b class="fc">&nbsp;        List&lt;InvoiceResponseDto&gt; response = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        for (Invoice invoice : invoices) {</b>
+<b class="fc">&nbsp;            response.add(toResponse(invoice));</b>
+&nbsp;        }
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved {} invoices for patient ID: {}&quot;, response.size(), patientId);</b>
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public InvoiceResponseDto updateInvoiceStatus(Long invoiceId, String status) {
+<b class="fc">&nbsp;        logger.info(&quot;Updating invoice status - ID: {}, Status: {}&quot;, invoiceId, status);</b>
+<b class="fc">&nbsp;        Invoice invoice = findInvoice(invoiceId);</b>
+<b class="pc">&nbsp;        if (status != null) {</b>
+<b class="fc">&nbsp;            invoice.setStatus(InvoiceStatus.valueOf(status.toUpperCase()));</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Invoice updatedInvoice = invoiceRepository.save(invoice);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Successfully updated invoice status - ID: {}, Status: {}&quot;, invoiceId, status);</b>
+<b class="fc">&nbsp;        return toResponse(updatedInvoice);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void fillInvoice(Invoice invoice, InvoiceRequestDto requestDto, Patient patient, Encounter encounter) {
+<b class="fc">&nbsp;        invoice.setPatient(patient);</b>
+<b class="fc">&nbsp;        invoice.setEncounter(encounter);</b>
+&nbsp;
+<b class="pc">&nbsp;        if (requestDto.serviceItems() != null &amp;&amp; !requestDto.serviceItems().isEmpty()) {</b>
+<b class="nc">&nbsp;            applyServiceItems(invoice, requestDto);</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="fc">&nbsp;        double subtotal = amountOrZero(requestDto.subtotal());</b>
+<b class="fc">&nbsp;        double taxes = roundCurrency(subtotal * TAX_RATE);</b>
+<b class="fc">&nbsp;        invoice.setLineItemsJson(requestDto.lineItemsJson());</b>
+<b class="fc">&nbsp;        invoice.setSubtotal(subtotal);</b>
+<b class="fc">&nbsp;        invoice.setTaxes(taxes);</b>
+<b class="fc">&nbsp;        invoice.setTotalAmount(roundCurrency(subtotal + taxes));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void applyServiceItems(Invoice invoice, InvoiceRequestDto requestDto) {
+<b class="nc">&nbsp;        StringBuilder lineItems = new StringBuilder(&quot;[&quot;);</b>
+<b class="nc">&nbsp;        double subtotal = 0.0;</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; requestDto.serviceItems().size(); i++) {</b>
+<b class="nc">&nbsp;            InvoiceServiceItemRequestDto requestItem = requestDto.serviceItems().get(i);</b>
+<b class="nc">&nbsp;            Integer quantity = requestItem.quantity() == null ? 1 : requestItem.quantity();</b>
+<b class="nc">&nbsp;            ServiceItem serviceItem = serviceItemRepository.findByCodeIgnoreCase(requestItem.serviceItemCode())</b>
+<b class="nc">&nbsp;                    .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Service item not found with code: &quot; + requestItem.serviceItemCode()));</b>
+<b class="nc">&nbsp;            double amount = serviceItem.getPrice() * quantity;</b>
+<b class="nc">&nbsp;            subtotal += amount;</b>
+<b class="nc">&nbsp;            if (i &gt; 0) {</b>
+<b class="nc">&nbsp;                lineItems.append(&quot;,&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            lineItems.append(&quot;{\&quot;serviceItemCode\&quot;:\&quot;&quot;)</b>
+<b class="nc">&nbsp;                    .append(escapeJson(serviceItem.getCode()))</b>
+<b class="nc">&nbsp;                    .append(&quot;\&quot;,\&quot;name\&quot;:\&quot;&quot;)</b>
+<b class="nc">&nbsp;                    .append(escapeJson(serviceItem.getName()))</b>
+<b class="nc">&nbsp;                    .append(&quot;\&quot;,\&quot;quantity\&quot;:&quot;)</b>
+<b class="nc">&nbsp;                    .append(quantity)</b>
+<b class="nc">&nbsp;                    .append(&quot;,\&quot;unitPrice\&quot;:&quot;)</b>
+<b class="nc">&nbsp;                    .append(serviceItem.getPrice())</b>
+<b class="nc">&nbsp;                    .append(&quot;,\&quot;amount\&quot;:&quot;)</b>
+<b class="nc">&nbsp;                    .append(amount)</b>
+<b class="nc">&nbsp;                    .append(&quot;}&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        lineItems.append(&quot;]&quot;);</b>
+<b class="nc">&nbsp;        double taxes = roundCurrency(subtotal * TAX_RATE);</b>
+<b class="nc">&nbsp;        invoice.setLineItemsJson(lineItems.toString());</b>
+<b class="nc">&nbsp;        invoice.setSubtotal(subtotal);</b>
+<b class="nc">&nbsp;        invoice.setTaxes(taxes);</b>
+<b class="nc">&nbsp;        invoice.setTotalAmount(roundCurrency(subtotal + taxes));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Double amountOrZero(Double amount) {
+<b class="pc">&nbsp;        return amount == null ? 0.0 : amount;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private double roundCurrency(double value) {
+<b class="fc">&nbsp;        return Math.round(value * 100.0) / 100.0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private String escapeJson(String value) {
+<b class="nc">&nbsp;        return value.replace(&quot;\\&quot;, &quot;\\\\&quot;).replace(&quot;\&quot;&quot;, &quot;\\\&quot;&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Invoice findInvoice(Long invoiceId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Looking up invoice by ID: {}&quot;, invoiceId);</b>
+<b class="fc">&nbsp;        Invoice invoice = invoiceRepository.findById(invoiceId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Invoice not found with id: &quot; + invoiceId));</b>
+<b class="fc">&nbsp;        logger.debug(&quot;Found invoice - ID: {}, Amount: {}&quot;, invoiceId, invoice.getTotalAmount());</b>
+<b class="fc">&nbsp;        return invoice;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Patient findPatient(Long patientId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Looking up patient by ID: {}&quot;, patientId);</b>
+<b class="fc">&nbsp;        Patient patient = patientRepository.findById(patientId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Patient not found with id: &quot; + patientId));</b>
+<b class="fc">&nbsp;        logger.debug(&quot;Found patient - ID: {}, Name: {}&quot;, patientId, patient.getName());</b>
+<b class="fc">&nbsp;        return patient;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Encounter findEncounter(Long encounterId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Looking up encounter by ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        Encounter encounter = encounterRepository.findById(encounterId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Encounter not found with id: &quot; + encounterId));</b>
+<b class="fc">&nbsp;        logger.debug(&quot;Found encounter - ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        return encounter;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private InvoiceResponseDto toResponse(Invoice invoice) {
+<b class="fc">&nbsp;        String patientName = null;</b>
+<b class="pc">&nbsp;        if (invoice.getPatient() != null) {</b>
+<b class="fc">&nbsp;            patientName = invoice.getPatient().getName();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Long encounterId = null;</b>
+<b class="pc">&nbsp;        if (invoice.getEncounter() != null) {</b>
+<b class="fc">&nbsp;            encounterId = invoice.getEncounter().getEncounterId();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return new InvoiceResponseDto(</b>
+<b class="fc">&nbsp;                invoice.getInvoiceId(),</b>
+<b class="fc">&nbsp;                invoice.getPatient().getPatientId(),</b>
+&nbsp;                patientName,
+&nbsp;                encounterId,
+<b class="fc">&nbsp;                invoice.getLineItemsJson(),</b>
+<b class="fc">&nbsp;                invoice.getSubtotal(),</b>
+<b class="fc">&nbsp;                invoice.getTaxes(),</b>
+<b class="fc">&nbsp;                invoice.getTotalAmount(),</b>
+<b class="fc">&nbsp;                invoice.getIssuedAt(),</b>
+<b class="fc">&nbsp;                invoice.getDueDate(),</b>
+<b class="fc">&nbsp;                invoice.getStatus()</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

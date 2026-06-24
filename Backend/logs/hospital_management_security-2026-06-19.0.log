@@ -1,0 +1,112 @@
+2026-06-19 11:37:13.156 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 11:37:28.139 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: rahul.sharma@clinicflow.com
+2026-06-19 11:37:29.376 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: rahul.sharma@clinicflow.com, Role: ADMIN
+2026-06-19 11:37:43.765 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: sarah.mitchell@clinicflow.com
+2026-06-19 11:37:44.009 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: sarah.mitchell@clinicflow.com, Role: CLINICIAN
+2026-06-19 11:38:41.059 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 11:38:41.326 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 11:40:37.706 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-19 11:40:37.978 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-19 12:07:05.625 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting to register new user with email: nasreen@gmail.com
+2026-06-19 12:07:05.776 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User registered successfully - Name: Nasreen, Email: nasreen@gmail.com, Phone: 9876543900, Role: PATIENT
+2026-06-19 12:07:17.012 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 12:07:17.266 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 12:12:30.884 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 12:15:54.284 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 12:17:53.991 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: vikram.malhotra@clinicflow.com
+2026-06-19 12:17:54.403 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: vikram.malhotra@clinicflow.com, Role: ADMIN
+2026-06-19 12:18:24.714 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 12:18:24.963 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 12:18:42.025 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 12:18:42.149 [http-nio-8081-exec-10] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: nasreen@gmail.com
+2026-06-19 12:18:47.248 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 12:18:47.490 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 12:19:10.910 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 12:19:11.154 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 12:20:13.499 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-19 12:20:13.740 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-19 13:44:20.820 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 13:44:21.136 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 13:45:14.812 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 13:45:15.054 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 13:51:42.248 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 13:51:42.527 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 13:53:52.729 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: srinivas.m@email.com
+2026-06-19 13:53:52.852 [http-nio-8081-exec-4] WARN  c.H.service.AuthService - Authentication failed: Invalid credentials for email: srinivas.m@email.com
+2026-06-19 13:54:44.706 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 13:54:44.969 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 13:54:58.418 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 13:54:58.680 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 13:55:17.564 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 13:55:17.823 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 13:56:36.873 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 13:56:37.136 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 13:57:30.061 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 13:57:30.350 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:01:23.002 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@gmail.com
+2026-06-19 14:01:23.254 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@gmail.com, Role: PATIENT
+2026-06-19 14:01:42.969 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 14:01:43.226 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 14:02:02.680 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 14:02:02.958 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:05:47.854 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - Attempting to register new user with email: rasmi@gmail.com
+2026-06-19 14:05:47.863 [http-nio-8081-exec-5] WARN  c.H.service.AuthService - Registration failed: User already exists with email: rasmi@gmail.com
+2026-06-19 14:05:59.678 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting to register new user with email: rasmika@gmail.com
+2026-06-19 14:05:59.847 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User registered successfully - Name: rasmika, Email: rasmika@gmail.com, Phone: 9987564321, Role: PATIENT
+2026-06-19 14:06:22.580 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: rasmika@gmail.com
+2026-06-19 14:06:22.834 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: rasmika@gmail.com, Role: PATIENT
+2026-06-19 14:07:57.870 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 14:07:58.126 [http-nio-8081-exec-1] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:08:17.019 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 14:08:17.268 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 14:08:30.791 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 14:08:31.058 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:10:28.719 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: rasmika@gmail.com
+2026-06-19 14:10:28.978 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: rasmika@gmail.com, Role: PATIENT
+2026-06-19 14:10:41.777 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 14:10:42.041 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:12:36.159 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 14:12:36.446 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 14:13:39.619 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - Attempting authentication for user with email: sarah.mitchell@clinicflow.com
+2026-06-19 14:13:39.868 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - User authenticated successfully - Email: sarah.mitchell@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:15:50.585 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: rasmika@gmail.com
+2026-06-19 14:15:50.830 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: rasmika@gmail.com, Role: PATIENT
+2026-06-19 14:18:42.852 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: rasmika@gmail.com
+2026-06-19 14:18:43.114 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: rasmika@gmail.com, Role: PATIENT
+2026-06-19 14:22:22.695 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: asha.mehta@clinicflow.com
+2026-06-19 14:22:22.972 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: asha.mehta@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:30:15.948 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: aditya.rao@clinicflow.com
+2026-06-19 14:30:16.198 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: aditya.rao@clinicflow.com, Role: RECEPTION
+2026-06-19 14:31:55.426 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: sarah.mitchell@clinicflow.com
+2026-06-19 14:31:55.678 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: sarah.mitchell@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:34:04.943 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-19 14:34:05.173 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-19 14:34:51.991 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: vikram.malhotra@clinicflow.com
+2026-06-19 14:34:52.264 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: vikram.malhotra@clinicflow.com, Role: ADMIN
+2026-06-19 14:35:43.366 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: nisha.kapoor@clinicflow.com
+2026-06-19 14:35:43.604 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: nisha.kapoor@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-19 14:36:28.692 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - Attempting authentication for user with email: sangu@clinicflow.com
+2026-06-19 14:36:28.952 [http-nio-8081-exec-10] INFO  c.H.service.AuthService - User authenticated successfully - Email: sangu@clinicflow.com, Role: CLINICIAN
+2026-06-19 15:11:04.344 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-19 15:11:04.632 [http-nio-8081-exec-4] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-19 15:14:18.261 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-19 15:14:18.499 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-19 15:18:26.297 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-19 15:18:26.545 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-19 16:14:59.455 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-19 16:14:59.713 [http-nio-8081-exec-5] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-19 18:08:58.553 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 18:09:17.530 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-19 18:09:18.651 [http-nio-8081-exec-2] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-19 18:09:51.287 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-19 18:09:51.552 [http-nio-8081-exec-8] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-19 18:11:59.992 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-19 18:12:00.256 [http-nio-8081-exec-9] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-19 18:31:59.705 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 18:32:42.179 [http-nio-8081-exec-3] INFO  c.H.service.AuthService - Attempting authentication for user with email: sanjay.dutt@clinicflow.com
+2026-06-19 18:32:42.614 [http-nio-8081-exec-3] INFO  c.H.service.AuthService - User authenticated successfully - Email: sanjay.dutt@clinicflow.com, Role: FINANCE_OFFICER
+2026-06-19 18:33:56.434 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - Attempting authentication for user with email: meera.sen@clinicflow.com
+2026-06-19 18:33:56.672 [http-nio-8081-exec-7] INFO  c.H.service.AuthService - User authenticated successfully - Email: meera.sen@clinicflow.com, Role: PHARMACIST
+2026-06-19 18:47:12.228 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 18:49:12.641 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-19 18:49:34.542 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use

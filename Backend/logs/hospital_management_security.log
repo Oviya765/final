@@ -1,0 +1,2 @@
+2026-06-24 00:00:33.218 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@clinicflow.com
+2026-06-24 00:00:36.901 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@clinicflow.com, Role: LAB_TECHNICIAN

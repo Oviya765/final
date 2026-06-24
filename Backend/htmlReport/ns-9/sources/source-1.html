@@ -1,0 +1,276 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AdminUserService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.service</a>
+</div>
+
+<h1>Coverage Summary for Class: AdminUserService (com.HospitalManagement.service)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AdminUserService</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.5%
+  </span>
+  <span class="absValue">
+    (10/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.6%
+  </span>
+  <span class="absValue">
+    (65/68)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">AdminUserService$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.5%
+  </span>
+  <span class="absValue">
+    (10/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.6%
+  </span>
+  <span class="absValue">
+    (65/68)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.service;
+&nbsp;
+&nbsp;import com.HospitalManagement.entity.User;
+&nbsp;import com.HospitalManagement.enums.Roles;
+&nbsp;import com.HospitalManagement.repository.UserRepository;
+&nbsp;import com.HospitalManagement.requestdto.AdminCreateUserRequestDto;
+&nbsp;import com.HospitalManagement.requestdto.AdminUpdateUserRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.UserResponseDto;
+&nbsp;import java.util.List;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.security.crypto.password.PasswordEncoder;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;import org.springframework.transaction.annotation.Transactional;
+&nbsp;import org.springframework.web.server.ResponseStatusException;
+&nbsp;
+&nbsp;@Service
+&nbsp;@Transactional
+&nbsp;public class AdminUserService {
+&nbsp;
+<b class="fc">&nbsp;    private static final Logger logger = LoggerFactory.getLogger(AdminUserService.class);</b>
+&nbsp;    private final UserRepository userRepository;
+&nbsp;    private final PasswordEncoder passwordEncoder;
+&nbsp;
+<b class="fc">&nbsp;    public AdminUserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {</b>
+<b class="fc">&nbsp;        this.userRepository = userRepository;</b>
+<b class="fc">&nbsp;        this.passwordEncoder = passwordEncoder;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public List&lt;UserResponseDto&gt; getAllUsers() {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching all users&quot;);</b>
+<b class="fc">&nbsp;        List&lt;UserResponseDto&gt; users = userRepository.findAll()</b>
+<b class="fc">&nbsp;                .stream()</b>
+<b class="fc">&nbsp;                .map(this::toResponseDto)</b>
+<b class="fc">&nbsp;                .toList();</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved {} users&quot;, users.size());</b>
+<b class="fc">&nbsp;        return users;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public UserResponseDto getUserById(Long userId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching user with ID: {}&quot;, userId);</b>
+<b class="fc">&nbsp;        UserResponseDto user = toResponseDto(findUser(userId));</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved user - ID: {}, Email: {}, Role: {}, Status: {}&quot;, userId, user.email(), user.role(), user.status());</b>
+<b class="fc">&nbsp;        return user;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public UserResponseDto createUser(AdminCreateUserRequestDto requestDto) {
+<b class="fc">&nbsp;        logger.info(&quot;Creating new user - Name: {}, Email: {}, Role: {}&quot;, requestDto.name(), requestDto.email(), requestDto.role());</b>
+<b class="fc">&nbsp;        if (userRepository.existsByEmail(requestDto.email())) {</b>
+<b class="fc">&nbsp;            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,</b>
+<b class="fc">&nbsp;                    &quot;User already exists with email: &quot; + requestDto.email());</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Roles role = parseRole(requestDto.role());</b>
+<b class="fc">&nbsp;        ensureStaffRole(role);</b>
+&nbsp;
+<b class="fc">&nbsp;        User user = User.builder()</b>
+<b class="fc">&nbsp;                .name(requestDto.name())</b>
+<b class="fc">&nbsp;                .email(requestDto.email())</b>
+<b class="fc">&nbsp;                .password(passwordEncoder.encode(&quot;clinic@123&quot;))</b>
+<b class="fc">&nbsp;                .phone(requestDto.phone())</b>
+<b class="fc">&nbsp;                .role(role)</b>
+<b class="fc">&nbsp;                .status(normalizeStatus(requestDto.status()))</b>
+<b class="fc">&nbsp;                .build();</b>
+&nbsp;
+<b class="fc">&nbsp;        return toResponseDto(userRepository.save(user));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public UserResponseDto updateUser(Long userId, AdminUpdateUserRequestDto requestDto) {
+<b class="fc">&nbsp;        logger.info(&quot;Updating user - UserID: {}, NewEmail: {}, NewRole: {}&quot;, userId, requestDto.email(), requestDto.role());</b>
+<b class="fc">&nbsp;        User user = findUser(userId);</b>
+<b class="pc">&nbsp;        if (userRepository.existsByEmailAndUserIdNot(requestDto.email(), userId)) {</b>
+<b class="nc">&nbsp;            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,</b>
+<b class="nc">&nbsp;                    &quot;User already exists with email: &quot; + requestDto.email());</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Roles role = parseRole(requestDto.role());</b>
+<b class="fc">&nbsp;        ensureStaffRole(role);</b>
+<b class="fc">&nbsp;        user.setName(requestDto.name());</b>
+<b class="fc">&nbsp;        user.setEmail(requestDto.email());</b>
+<b class="fc">&nbsp;        user.setPhone(requestDto.phone());</b>
+<b class="fc">&nbsp;        user.setRole(role);</b>
+<b class="fc">&nbsp;        user.setStatus(normalizeStatus(requestDto.status()));</b>
+<b class="pc">&nbsp;        if (requestDto.password() != null &amp;&amp; !requestDto.password().isBlank()) {</b>
+<b class="fc">&nbsp;            user.setPassword(passwordEncoder.encode(requestDto.password()));</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return toResponseDto(userRepository.save(user));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void deactivateUser(Long userId) {
+<b class="fc">&nbsp;        logger.info(&quot;Deactivating user - ID: {}&quot;, userId);</b>
+<b class="fc">&nbsp;        User user = findUser(userId);</b>
+<b class="fc">&nbsp;        user.setStatus(&quot;INACTIVE&quot;);</b>
+<b class="fc">&nbsp;        userRepository.save(user);</b>
+<b class="fc">&nbsp;        logger.info(&quot;User deactivated successfully - ID: {}, Email: {}&quot;, userId, user.getEmail());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private User findUser(Long userId) {
+<b class="fc">&nbsp;        return userRepository.findById(userId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(</b>
+&nbsp;                        HttpStatus.NOT_FOUND, &quot;User not found with id: &quot; + userId));
+&nbsp;    }
+&nbsp;
+&nbsp;    private Roles parseRole(String role) {
+&nbsp;        try {
+<b class="fc">&nbsp;            return Roles.valueOf(role.toUpperCase());</b>
+&nbsp;        } catch (IllegalArgumentException exception) {
+<b class="fc">&nbsp;            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Invalid role: &quot; + role);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private String normalizeStatus(String status) {
+<b class="pc">&nbsp;        if (status == null || status.isBlank()) {</b>
+<b class="nc">&nbsp;            return &quot;ACTIVE&quot;;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return status.toUpperCase();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void ensureStaffRole(Roles role) {
+<b class="fc">&nbsp;        if (role == Roles.PATIENT) {</b>
+<b class="fc">&nbsp;            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,</b>
+&nbsp;                    &quot;Use /api/v1/auth/register for patient self-registration&quot;);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private UserResponseDto toResponseDto(User user) {
+<b class="fc">&nbsp;        return new UserResponseDto(</b>
+<b class="fc">&nbsp;                user.getUserId(),</b>
+<b class="fc">&nbsp;                user.getName(),</b>
+<b class="fc">&nbsp;                user.getEmail(),</b>
+<b class="fc">&nbsp;                user.getPhone(),</b>
+<b class="pc">&nbsp;                user.getRole() != null ? user.getRole().name() : null,</b>
+<b class="fc">&nbsp;                user.getStatus(),</b>
+<b class="fc">&nbsp;                user.getCreatedAt(),</b>
+<b class="fc">&nbsp;                user.getUpdatedAt()</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

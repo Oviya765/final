@@ -1,0 +1,160 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AuthController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.controller</a>
+</div>
+
+<h1>Coverage Summary for Class: AuthController (com.HospitalManagement.controller)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AuthController</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.controller;
+&nbsp;
+&nbsp;import com.HospitalManagement.requestdto.AuthenticationRequest;
+&nbsp;import com.HospitalManagement.requestdto.ChangePasswordRequest;
+&nbsp;import com.HospitalManagement.requestdto.RegisterRequest;
+&nbsp;import com.HospitalManagement.responsedto.AuthenticationResponse;
+&nbsp;import com.HospitalManagement.responsedto.UserResponseDto;
+&nbsp;import com.HospitalManagement.service.AuthService;
+&nbsp;import jakarta.validation.Valid;
+&nbsp;import lombok.RequiredArgsConstructor;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.security.core.context.SecurityContextHolder;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/api/v1/auth&quot;)
+&nbsp;@RequiredArgsConstructor
+&nbsp;public class AuthController {
+&nbsp;
+&nbsp;    private final AuthService authService;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Patient self‑signup
+&nbsp;     * Flow: User(PATIENT) → Patient → JWT
+&nbsp;     */
+&nbsp;    @PostMapping(&quot;/register&quot;)
+&nbsp;    public ResponseEntity&lt;AuthenticationResponse&gt; register(
+&nbsp;            @RequestBody RegisterRequest request
+&nbsp;    ) {
+<b class="nc">&nbsp;        AuthenticationResponse response = authService.register(request);</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(response);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping(&quot;/authenticate&quot;)
+&nbsp;    public ResponseEntity&lt;AuthenticationResponse&gt; authenticate(
+&nbsp;            @RequestBody AuthenticationRequest request
+&nbsp;    ) {
+<b class="nc">&nbsp;        AuthenticationResponse response = authService.authenticate(request);</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(response);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/change-password&quot;)
+&nbsp;    public ResponseEntity&lt;AuthenticationResponse&gt; changePassword(
+&nbsp;            @Valid @RequestBody ChangePasswordRequest request
+&nbsp;    ) {
+<b class="nc">&nbsp;        String email = SecurityContextHolder.getContext().getAuthentication().getName();</b>
+<b class="nc">&nbsp;        AuthenticationResponse response = authService.changePassword(email, request.newPassword());</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(response);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;     @GetMapping(&quot;/me&quot;)
+&nbsp;    public ResponseEntity&lt;UserResponseDto&gt; me() {
+<b class="nc">&nbsp;        UserResponseDto response = authService.getCurrentUserProfile();</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(response);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

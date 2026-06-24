@@ -1,0 +1,413 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EncounterService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.service</a>
+</div>
+
+<h1>Coverage Summary for Class: EncounterService (com.HospitalManagement.service)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EncounterService</td>
+<td class="coverageStat">
+  <span class="percent">
+    86.7%
+  </span>
+  <span class="absValue">
+    (13/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57.1%
+  </span>
+  <span class="absValue">
+    (16/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78.9%
+  </span>
+  <span class="absValue">
+    (101/128)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">EncounterService$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    86.7%
+  </span>
+  <span class="absValue">
+    (13/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57.1%
+  </span>
+  <span class="absValue">
+    (16/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78.9%
+  </span>
+  <span class="absValue">
+    (101/128)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.service;
+&nbsp;
+&nbsp;import com.HospitalManagement.entity.Encounter;
+&nbsp;import com.HospitalManagement.entity.Patient;
+&nbsp;import com.HospitalManagement.entity.Prescription;
+&nbsp;import com.HospitalManagement.entity.User;
+&nbsp;import com.HospitalManagement.entity.Appointment;
+&nbsp;import com.HospitalManagement.enums.AppointmentStatus;
+&nbsp;import com.HospitalManagement.enums.EncounterStatus;
+&nbsp;import com.HospitalManagement.enums.PrescriptionStatus;
+&nbsp;import com.HospitalManagement.enums.Roles;
+&nbsp;import com.HospitalManagement.repository.AppointmentRepository;
+&nbsp;import com.HospitalManagement.repository.EncounterRepository;
+&nbsp;import com.HospitalManagement.repository.LabOrderRepository;
+&nbsp;import com.HospitalManagement.repository.PatientRepository;
+&nbsp;import com.HospitalManagement.repository.PrescriptionRepository;
+&nbsp;import com.HospitalManagement.repository.UserRepository;
+&nbsp;import com.HospitalManagement.requestdto.EncounterRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.EncounterResponseDto;
+&nbsp;import java.time.LocalDateTime;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.security.core.Authentication;
+&nbsp;import org.springframework.security.core.context.SecurityContextHolder;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;import org.springframework.transaction.annotation.Transactional;
+&nbsp;import org.springframework.web.server.ResponseStatusException;
+&nbsp;
+&nbsp;@Service
+&nbsp;@Transactional
+&nbsp;public class EncounterService {
+&nbsp;
+<b class="fc">&nbsp;    private static final Logger logger = LoggerFactory.getLogger(EncounterService.class);</b>
+&nbsp;
+&nbsp;    private final EncounterRepository encounterRepository;
+&nbsp;    private final PatientRepository patientRepository;
+&nbsp;    private final UserRepository userRepository;
+&nbsp;    private final PrescriptionRepository prescriptionRepository;
+&nbsp;    private final LabOrderRepository labOrderRepository;
+&nbsp;    private final AppointmentRepository appointmentRepository;
+&nbsp;
+&nbsp;    public EncounterService(
+&nbsp;            EncounterRepository encounterRepository,
+&nbsp;            PatientRepository patientRepository,
+&nbsp;            UserRepository userRepository,
+&nbsp;            PrescriptionRepository prescriptionRepository,
+&nbsp;            LabOrderRepository labOrderRepository,
+&nbsp;            AppointmentRepository appointmentRepository
+<b class="fc">&nbsp;    ) {</b>
+<b class="fc">&nbsp;        this.encounterRepository = encounterRepository;</b>
+<b class="fc">&nbsp;        this.patientRepository = patientRepository;</b>
+<b class="fc">&nbsp;        this.userRepository = userRepository;</b>
+<b class="fc">&nbsp;        this.prescriptionRepository = prescriptionRepository;</b>
+<b class="fc">&nbsp;        this.labOrderRepository = labOrderRepository;</b>
+<b class="fc">&nbsp;        this.appointmentRepository = appointmentRepository;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // READ //
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public List&lt;EncounterResponseDto&gt; getAllEncounters() {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching all encounters&quot;);</b>
+<b class="fc">&nbsp;        List&lt;Encounter&gt; encounters = encounterRepository.findAll();</b>
+<b class="fc">&nbsp;        List&lt;EncounterResponseDto&gt; responseDtos = new ArrayList&lt;&gt;();</b>
+&nbsp;
+<b class="fc">&nbsp;        for (Encounter encounter : encounters) {</b>
+<b class="fc">&nbsp;            responseDtos.add(toResponseDto(encounter));</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved {} encounters&quot;, responseDtos.size());</b>
+<b class="fc">&nbsp;        return responseDtos;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Transactional(readOnly = true)
+&nbsp;    public EncounterResponseDto getEncounterById(Long encounterId) {
+<b class="fc">&nbsp;        logger.debug(&quot;Fetching encounter with ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        EncounterResponseDto response = toResponseDto(findEncounter(encounterId));</b>
+<b class="fc">&nbsp;        logger.info(&quot;Retrieved encounter - ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // CREATE //
+&nbsp;
+&nbsp;    public EncounterResponseDto createEncounter(EncounterRequestDto requestDto) {
+<b class="fc">&nbsp;        logger.info(&quot;Creating new encounter - PatientID: {}, VisitType: {}&quot;, requestDto.patientId(), requestDto.visitType());</b>
+<b class="fc">&nbsp;        User clinician = getAuthenticatedClinician();</b>
+&nbsp;
+<b class="fc">&nbsp;        Encounter encounter = new Encounter();</b>
+<b class="fc">&nbsp;        encounter.setPatient(findPatient(requestDto.patientId()));</b>
+<b class="fc">&nbsp;        encounter.setClinician(clinician);</b>
+<b class="fc">&nbsp;        encounter.setVisitType(requestDto.visitType());</b>
+<b class="fc">&nbsp;        encounter.setChiefComplaint(requestDto.chiefComplaint());</b>
+<b class="fc">&nbsp;        encounter.setVitalsJson(requestDto.vitalsJson());</b>
+<b class="fc">&nbsp;        encounter.setNotesJson(requestDto.notesJson());</b>
+<b class="fc">&nbsp;        encounter.setDiagnosesJson(requestDto.diagnosesJson());</b>
+<b class="fc">&nbsp;        encounter.setOrdersJson(requestDto.ordersJson());</b>
+<b class="fc">&nbsp;        encounter.setStartAt( LocalDateTime.now());</b>
+<b class="fc">&nbsp;        encounter.setStatus(EncounterStatus.IN_PROGRESS);</b>
+&nbsp;
+&nbsp;        // Link to the originating appointment when provided (booked visit).
+&nbsp;        // Left null for walk-in / ad-hoc encounters.
+<b class="pc">&nbsp;        if (requestDto.appointmentId() != null) {</b>
+<b class="nc">&nbsp;            encounter.setAppointment(findAppointment(requestDto.appointmentId()));</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Encounter saved = encounterRepository.save(encounter);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Encounter created successfully - ID: {}&quot;, saved.getEncounterId());</b>
+<b class="fc">&nbsp;        return toResponseDto(saved);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // UPDATE / COMPLETE //
+&nbsp;
+&nbsp;    public EncounterResponseDto updateEncounter(Long encounterId, EncounterRequestDto requestDto) {
+<b class="fc">&nbsp;        logger.info(&quot;Updating encounter - ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        Encounter encounter = findEncounter(encounterId);</b>
+<b class="fc">&nbsp;        User clinician = getAuthenticatedClinician();</b>
+&nbsp;
+<b class="fc">&nbsp;        if (encounter.getStatus() == EncounterStatus.COMPLETED) {</b>
+<b class="fc">&nbsp;            throw new ResponseStatusException(</b>
+&nbsp;                    HttpStatus.CONFLICT,
+&nbsp;                    &quot;Completed encounters cannot be modified&quot;
+&nbsp;            );
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        encounter.setVisitType(requestDto.visitType());</b>
+<b class="fc">&nbsp;        encounter.setChiefComplaint(requestDto.chiefComplaint());</b>
+<b class="fc">&nbsp;        encounter.setVitalsJson(requestDto.vitalsJson());</b>
+<b class="fc">&nbsp;        encounter.setNotesJson(requestDto.notesJson());</b>
+<b class="fc">&nbsp;        encounter.setDiagnosesJson(requestDto.diagnosesJson());</b>
+<b class="fc">&nbsp;        encounter.setOrdersJson(requestDto.ordersJson());</b>
+&nbsp;
+<b class="fc">&nbsp;        if (requestDto.status() == EncounterStatus.COMPLETED) {</b>
+<b class="fc">&nbsp;            encounter.setStatus(EncounterStatus.COMPLETED);</b>
+<b class="fc">&nbsp;            encounter.setEndAt(LocalDateTime.now());</b>
+<b class="fc">&nbsp;            encounter.setSignedBy(clinician);</b>
+<b class="fc">&nbsp;            encounter.setSignedAt(LocalDateTime.now());</b>
+<b class="fc">&nbsp;            issueDraftPrescriptions(encounter);</b>
+<b class="fc">&nbsp;            completeLinkedAppointment(encounter);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Encounter updated = encounterRepository.save(encounter);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Encounter updated successfully - ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        return toResponseDto(updated);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public EncounterResponseDto completeEncounter(Long encounterId) {
+<b class="nc">&nbsp;        logger.info(&quot;Completing encounter - ID: {}&quot;, encounterId);</b>
+<b class="nc">&nbsp;        Encounter encounter = findEncounter(encounterId);</b>
+<b class="nc">&nbsp;        User clinician = getAuthenticatedClinician();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (encounter.getStatus() == EncounterStatus.COMPLETED) {</b>
+<b class="nc">&nbsp;            throw new ResponseStatusException(HttpStatus.CONFLICT, &quot;Encounter is already completed&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (encounter.getStatus() != EncounterStatus.IN_PROGRESS) {</b>
+<b class="nc">&nbsp;            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Only IN_PROGRESS encounters can be completed&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        encounter.setStatus(EncounterStatus.COMPLETED);</b>
+<b class="nc">&nbsp;        encounter.setEndAt(LocalDateTime.now());</b>
+<b class="nc">&nbsp;        encounter.setSignedBy(clinician);</b>
+<b class="nc">&nbsp;        encounter.setSignedAt(LocalDateTime.now());</b>
+<b class="nc">&nbsp;        issueDraftPrescriptions(encounter);</b>
+<b class="nc">&nbsp;        completeLinkedAppointment(encounter);</b>
+&nbsp;
+<b class="nc">&nbsp;        Encounter saved = encounterRepository.save(encounter);</b>
+<b class="nc">&nbsp;        logger.info(&quot;Encounter completed successfully - ID: {}&quot;, encounterId);</b>
+<b class="nc">&nbsp;        return toResponseDto(saved);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // DELETE //
+&nbsp;
+&nbsp;    public void deleteEncounter(Long encounterId) {
+<b class="fc">&nbsp;        logger.info(&quot;Deleting encounter - ID: {}&quot;, encounterId);</b>
+<b class="fc">&nbsp;        Encounter encounter = findEncounter(encounterId);</b>
+&nbsp;
+&nbsp;        // Delete child records that reference this encounter
+<b class="fc">&nbsp;        prescriptionRepository.deleteByEncounter(encounter);</b>
+<b class="fc">&nbsp;        labOrderRepository.deleteByEncounterEncounterId(encounterId);</b>
+&nbsp;
+<b class="fc">&nbsp;        encounterRepository.delete(encounter);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Encounter deleted successfully - ID: {}&quot;, encounterId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // HELPERS //
+&nbsp;
+&nbsp;    private User getAuthenticatedClinician() {
+<b class="fc">&nbsp;        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();</b>
+&nbsp;
+<b class="fc">&nbsp;        String email = authentication.getName();</b>
+&nbsp;
+<b class="fc">&nbsp;        User user = userRepository.findByEmail(email)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(</b>
+&nbsp;                        HttpStatus.UNAUTHORIZED,
+&nbsp;                        &quot;Authenticated user not found&quot;
+&nbsp;                ));
+&nbsp;
+<b class="fc">&nbsp;        if (user.getRole() != Roles.CLINICIAN) {</b>
+<b class="fc">&nbsp;            throw new ResponseStatusException(</b>
+&nbsp;                    HttpStatus.FORBIDDEN,
+&nbsp;                    &quot;Only CLINICIAN users are allowed to perform this action&quot;
+&nbsp;            );
+&nbsp;        }
+<b class="fc">&nbsp;        return user;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void completeLinkedAppointment(Encounter encounter) {
+<b class="fc">&nbsp;        Appointment appointment = encounter.getAppointment();</b>
+<b class="pc">&nbsp;        if (appointment == null) {</b>
+&nbsp;            // Walk-in / ad-hoc encounter with no linked appointment.
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        if (appointment.getStatus() == AppointmentStatus.CHECKED_IN</b>
+<b class="nc">&nbsp;                || appointment.getStatus() == AppointmentStatus.SCHEDULED) {</b>
+<b class="nc">&nbsp;            appointment.setStatus(AppointmentStatus.COMPLETED);</b>
+<b class="nc">&nbsp;            appointmentRepository.save(appointment);</b>
+<b class="nc">&nbsp;            logger.info(&quot;Linked appointment auto-completed - AppointmentID: {}, EncounterID: {}&quot;,</b>
+<b class="nc">&nbsp;                    appointment.getApptId(), encounter.getEncounterId());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void issueDraftPrescriptions(Encounter encounter) {
+<b class="fc">&nbsp;        List&lt;Prescription&gt; drafts = prescriptionRepository.findByEncounterAndStatus(</b>
+&nbsp;                encounter, PrescriptionStatus.DRAFT
+&nbsp;        );
+<b class="pc">&nbsp;        for (Prescription rx : drafts) {</b>
+<b class="nc">&nbsp;            rx.setStatus(PrescriptionStatus.ISSUED);</b>
+<b class="nc">&nbsp;            rx.setIssuedAt(LocalDateTime.now());</b>
+&nbsp;        }
+<b class="fc">&nbsp;        prescriptionRepository.saveAll(drafts);</b>
+<b class="fc">&nbsp;        logger.info(&quot;Issued {} DRAFT prescriptions for encounter ID: {}&quot;,</b>
+<b class="fc">&nbsp;                drafts.size(), encounter.getEncounterId());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Encounter findEncounter(Long encounterId) {
+<b class="fc">&nbsp;        return encounterRepository.findById(encounterId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(</b>
+&nbsp;                        HttpStatus.NOT_FOUND, &quot;Encounter not found with id: &quot; + encounterId));
+&nbsp;    }
+&nbsp;
+&nbsp;    private Patient findPatient(Long patientId) {
+<b class="fc">&nbsp;        return patientRepository.findById(patientId)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(</b>
+&nbsp;                        HttpStatus.NOT_FOUND, &quot;Patient not found with id: &quot; + patientId));
+&nbsp;    }
+&nbsp;
+&nbsp;    private Appointment findAppointment(Long appointmentId) {
+<b class="nc">&nbsp;        return appointmentRepository.findById(appointmentId)</b>
+<b class="nc">&nbsp;                .orElseThrow(() -&gt; new ResponseStatusException(</b>
+&nbsp;                        HttpStatus.NOT_FOUND, &quot;Appointment not found with id: &quot; + appointmentId));
+&nbsp;    }
+&nbsp;
+&nbsp;    private EncounterResponseDto toResponseDto(Encounter encounter) {
+<b class="fc">&nbsp;        User signedBy = encounter.getSignedBy();</b>
+<b class="fc">&nbsp;        return new EncounterResponseDto(</b>
+<b class="fc">&nbsp;                encounter.getEncounterId(),</b>
+<b class="fc">&nbsp;                encounter.getPatient().getPatientId(),</b>
+<b class="fc">&nbsp;                encounter.getPatient().getName(),</b>
+<b class="fc">&nbsp;                encounter.getClinician().getUserId(),</b>
+<b class="fc">&nbsp;                encounter.getClinician().getName(),</b>
+<b class="fc">&nbsp;                encounter.getVisitType(),</b>
+<b class="fc">&nbsp;                encounter.getChiefComplaint(),</b>
+<b class="fc">&nbsp;                encounter.getVitalsJson(),</b>
+<b class="fc">&nbsp;                encounter.getNotesJson(),</b>
+<b class="fc">&nbsp;                encounter.getDiagnosesJson(),</b>
+<b class="fc">&nbsp;                encounter.getOrdersJson(),</b>
+<b class="fc">&nbsp;                encounter.getStartAt(),</b>
+<b class="fc">&nbsp;                encounter.getEndAt(),</b>
+<b class="fc">&nbsp;                encounter.getStatus(),</b>
+<b class="pc">&nbsp;                encounter.getAppointment() != null ? encounter.getAppointment().getApptId() : null,</b>
+<b class="fc">&nbsp;                signedBy != null ? signedBy.getUserId() : null,</b>
+<b class="fc">&nbsp;                signedBy != null ? signedBy.getName() : null,</b>
+<b class="fc">&nbsp;                encounter.getSignedAt()</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

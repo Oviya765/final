@@ -1,0 +1,262 @@
+/* ── Profile Page Custom Styles ── */
+
+.profile-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Card Enhancements */
+.profile-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  height: fit-content;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), #8b5cf6);
+}
+
+/* Left Sidebar Card details */
+.avatar-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+}
+
+.avatar-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), #8b5cf6);
+  opacity: 0.5;
+  filter: blur(8px);
+  transition: opacity var(--transition-base), filter var(--transition-base);
+  z-index: 1;
+}
+
+.profile-card:hover .avatar-glow {
+  opacity: 0.8;
+  filter: blur(12px);
+}
+
+.avatar-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), #8b5cf6);
+  color: white;
+  font-size: 2.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+  letter-spacing: -1px;
+}
+
+.profile-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.profile-email {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* Badge upgrade */
+.role-badge-wrapper {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(6, 182, 212, 0.06);
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all var(--transition-base);
+}
+
+.profile-card:hover .role-badge {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.15);
+}
+
+.dark-theme .role-badge {
+  color: var(--color-primary-light);
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.metadata-section {
+  margin-top: 28px;
+  border-top: 1px dashed var(--color-border);
+  padding-top: 20px;
+}
+
+.metadata-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.metadata-label {
+  color: var(--color-text-secondary);
+}
+
+.metadata-value {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Form Styles */
+.profile-form-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-top: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-form-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-form-section-icon {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+}
+
+/* Input enhancements */
+.form-input:disabled,
+.form-input[readonly] {
+  background: var(--color-surface-hover) !important;
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border) !important;
+  cursor: not-allowed !important;
+  opacity: 0.85;
+}
+
+.form-input {
+  transition: all var(--transition-base);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.12);
+  background: var(--color-surface);
+}
+
+/* Password wrapper and toggle button */
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.password-toggle-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+}
+
+/* Save button effects */
+.save-btn-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 12px 28px;
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.3);
+  transition: all var(--transition-base) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+}
+
+.save-btn:active:not(:disabled) {
+  transform: translateY(0);
+}

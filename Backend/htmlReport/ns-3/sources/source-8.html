@@ -1,0 +1,167 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MedicationMasterController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.controller</a>
+</div>
+
+<h1>Coverage Summary for Class: MedicationMasterController (com.HospitalManagement.controller)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MedicationMasterController</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (2/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    42.9%
+  </span>
+  <span class="absValue">
+    (3/7)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">MedicationMasterController$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (2/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    42.9%
+  </span>
+  <span class="absValue">
+    (3/7)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.controller;
+&nbsp;
+&nbsp;import com.HospitalManagement.requestdto.PharmacyRequestDto;
+&nbsp;import com.HospitalManagement.responsedto.MedicationResponseDto;
+&nbsp;import com.HospitalManagement.service.MedicationMasterService;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.security.access.prepost.PreAuthorize;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/api/v1/medications&quot;)
+&nbsp;public class MedicationMasterController {
+&nbsp;
+&nbsp;    private final MedicationMasterService medicationService;
+&nbsp;
+<b class="fc">&nbsp;    public MedicationMasterController(MedicationMasterService medicationService) {</b>
+<b class="fc">&nbsp;        this.medicationService = medicationService;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;CLINICIAN&#39;, &#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public List&lt;MedicationResponseDto&gt; getAllMedications(@RequestParam(required = false) String search) {
+<b class="fc">&nbsp;        return medicationService.getAllMedications(search);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/{medId}&quot;)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;CLINICIAN&#39;, &#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public MedicationResponseDto getMedicationById(@PathVariable Long medId) {
+<b class="nc">&nbsp;        return medicationService.getMedicationById(medId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping
+&nbsp;    @ResponseStatus(HttpStatus.CREATED)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public MedicationResponseDto createMedication(@RequestBody PharmacyRequestDto request) {
+<b class="nc">&nbsp;        return medicationService.createMedication(request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{medId}&quot;)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public MedicationResponseDto updateMedication(@PathVariable Long medId, @RequestBody PharmacyRequestDto request) {
+<b class="nc">&nbsp;        return medicationService.updateMedication(medId, request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @DeleteMapping(&quot;/{medId}&quot;)
+&nbsp;    @ResponseStatus(HttpStatus.NO_CONTENT)
+&nbsp;    @PreAuthorize(&quot;hasAnyAuthority(&#39;PHARMACIST&#39;, &#39;ADMIN&#39;)&quot;)
+&nbsp;    public void deleteMedication(@PathVariable Long medId) {
+<b class="nc">&nbsp;        medicationService.deleteMedication(medId);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > InventoryItemRepository</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.HospitalManagement.repository</a>
+</div>
+
+<h1>Coverage Summary for Class: InventoryItemRepository (com.HospitalManagement.repository)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+</tr>
+  <tr>
+    <td class="name">InventoryItemRepository$MockitoMock$4mCqmRHV</td>
+  </tr>
+  <tr>
+    <td class="name">InventoryItemRepository$MockitoMock$4mCqmRHV$auxiliary$3hLMpml4</td>
+  </tr>
+  <tr>
+    <td class="name">InventoryItemRepository$MockitoMock$4mCqmRHV$auxiliary$EnFfvpiV</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.HospitalManagement.repository;
+&nbsp;
+&nbsp;import com.HospitalManagement.entity.InventoryItem;
+&nbsp;import com.HospitalManagement.entity.MedicationMaster;
+&nbsp;import org.springframework.data.jpa.repository.JpaRepository;
+&nbsp;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;public interface InventoryItemRepository extends JpaRepository&lt;InventoryItem, Long&gt; {
+&nbsp;    List&lt;InventoryItem&gt; findByMedicationMedId(Long medId);
+&nbsp;    long countByMedicationMedId(Long medId);
+&nbsp;    List&lt;InventoryItem&gt; findByStatusIgnoreCase(String status);
+&nbsp;    List&lt;InventoryItem&gt; findByExpiryDateBefore(LocalDate date);
+&nbsp;    List&lt;InventoryItem&gt; findByExpiryDateBetween(LocalDate from, LocalDate to);
+&nbsp;    Optional&lt;InventoryItem&gt; findByMedicationAndBatchNumberIgnoreCase(MedicationMaster medication, String batchNumber);
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-21 21:40</div>
+</div>
+</body>
+</html>
