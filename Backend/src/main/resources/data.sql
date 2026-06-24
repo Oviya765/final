@@ -1,26 +1,36 @@
--- Default password for seeded users: password
+-- Default password for seeded users: User@123
 INSERT IGNORE INTO users (user_id, name, email, password, phone, role, status, created_at, updated_at) VALUES
-(1, 'Dr. Asha Mehta', 'asha.mehta@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500001', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:00:00', '2026-04-01 09:00:00'),
-(2, 'Rahul Sharma', 'rahul.sharma@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500002', 'ADMIN', 'ACTIVE', '2026-04-01 09:15:00', '2026-04-01 09:15:00'),
-(3, 'Dr. Sarah Mitchell', 'sarah.mitchell@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500003', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:30:00', '2026-04-01 09:30:00'),
-(4, 'Dr. James Carter', 'james.carter@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500004', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:45:00', '2026-04-01 09:45:00'),
-(5, 'Dr. Emily Watson', 'emily.watson@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500005', 'CLINICIAN', 'ACTIVE', '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
-(6, 'Vikram Malhotra', 'vikram.malhotra@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500006', 'LAB_TECHNICIAN', 'ACTIVE', '2026-04-01 10:15:00', '2026-04-01 10:15:00'),
-(7, 'Meera Sen', 'meera.sen@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500007', 'PHARMACIST', 'ACTIVE', '2026-04-01 10:30:00', '2026-04-01 10:30:00'),
-(8, 'Aditya Rao', 'aditya.rao@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500008', 'RECEPTION', 'ACTIVE', '2026-04-01 10:45:00', '2026-04-01 10:45:00'),
-(10, 'Sanjay Dutt', 'sanjay.dutt@clinicflow.com', '$2a$10$T9ZGTxoVcSvVTjfqqlyV3OSZsD7HBW/fIdKM3NMHmGkATkDJR3cra', '9876500010', 'FINANCE_OFFICER', 'ACTIVE', '2026-04-01 11:15:00', '2026-04-01 11:15:00');
+(1, 'clinician-selva', 'selva@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500001', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:00:00', '2026-04-01 09:00:00'),
+(2, 'admin-oviya', 'oviya@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500002', 'ADMIN', 'ACTIVE', '2026-04-01 09:15:00', '2026-04-01 09:15:00'),
+(3, 'clinician-varsha', 'varsha@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500003', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:30:00', '2026-04-01 09:30:00'),
+(4, 'clinician-aswin', 'aswin@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500004', 'CLINICIAN', 'ACTIVE', '2026-04-01 09:45:00', '2026-04-01 09:45:00'),
+(5, 'clinician-sudherson', 'sudherson@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500005', 'CLINICIAN', 'ACTIVE', '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
+(6, 'labtech-nasreen', 'nasreen@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500006', 'LAB_TECHNICIAN', 'ACTIVE', '2026-04-01 10:15:00', '2026-04-01 10:15:00'),
+(7, 'pharmacist-rasmi', 'rasmi@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500007', 'PHARMACIST', 'ACTIVE', '2026-04-01 10:30:00', '2026-04-01 10:30:00'),
+(8, 'reception-preetha', 'preetha@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500008', 'RECEPTION', 'ACTIVE', '2026-04-01 10:45:00', '2026-04-01 10:45:00'),
+(10, 'finance-lingesh', 'lingesh@clinicflow.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9876500010', 'FINANCE_OFFICER', 'ACTIVE', '2026-04-01 11:15:00', '2026-04-01 11:15:00'),
+(21, 'priya', 'priya@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000001', 'PATIENT', 'ACTIVE', '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
+(22, 'arjun', 'arjun@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000002', 'PATIENT', 'ACTIVE', '2026-04-01 10:05:00', '2026-04-01 10:05:00'),
+(23, 'shaam', 'shaam@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000003', 'PATIENT', 'ACTIVE', '2026-04-01 10:10:00', '2026-04-01 10:10:00'),
+(24, 'deepika', 'deepika@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000004', 'PATIENT', 'ACTIVE', '2026-04-01 10:15:00', '2026-04-01 10:15:00'),
+(25, 'ram', 'ram@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000005', 'PATIENT', 'ACTIVE', '2026-04-01 10:20:00', '2026-04-01 10:20:00'),
+(26, 'rohan', 'rohan@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000006', 'PATIENT', 'ACTIVE', '2026-04-01 10:25:00', '2026-04-01 10:25:00'),
+(27, 'seetha', 'seetha@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000007', 'PATIENT', 'ACTIVE', '2026-04-01 10:30:00', '2026-04-01 10:30:00'),
+(28, 'vijay', 'vijay@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000008', 'PATIENT', 'ACTIVE', '2026-04-01 10:35:00', '2026-04-01 10:35:00'),
+(29, 'sreenath', 'sreenath@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000009', 'PATIENT', 'ACTIVE', '2026-04-01 10:40:00', '2026-04-01 10:40:00'),
+(30, 'geetha', 'geetha@gmail.com', '$2a$10$JjH961IQAOsaJsfVPaS5kOWgi4qrOmXPo0Q8YQdRQ3C6vWMiQ5znC', '9000000010', 'PATIENT', 'ACTIVE', '2026-04-01 10:45:00', '2026-04-01 10:45:00');
 
 INSERT IGNORE INTO patients (patient_id, mrn, name, dob, gender, contact_info_json, address_json, primary_contact, insurance_id, status, created_at, updated_at) VALUES
-(1, 'MRN000001', 'Priya Nair', '1992-06-15', 'FEMALE', '{"phone":"9000000001","email":"priya.nair@email.com"}', '{"line1":"12 Lake View","city":"Bengaluru","state":"KA","zip":"560001"}', '9000000001', 'INS1001', 'ACTIVE', '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
-(2, 'MRN000002', 'Arjun Verma', '1988-11-20', 'MALE', '{"phone":"9000000002","email":"arjun.verma@email.com"}', '{"line1":"45 Green Park","city":"Hyderabad","state":"TS","zip":"500001"}', '9000000002', 'INS1002', 'ACTIVE', '2026-04-01 10:05:00', '2026-04-01 10:05:00'),
-(3, 'MRN000003', 'Karan Johar', '1972-05-25', 'MALE', '{"phone":"9000000003","email":"karan.johar@email.com"}', '{"line1":"Film City Road","city":"Mumbai","state":"MH","zip":"400001"}', '9000000003', 'INS1003', 'ACTIVE', '2026-04-01 10:10:00', '2026-04-01 10:10:00'),
-(4, 'MRN000004', 'Deepika Padukone', '1986-01-05', 'FEMALE', '{"phone":"9000000004","email":"deepika.p@email.com"}', '{"line1":"Prabhadevi Apt","city":"Mumbai","state":"MH","zip":"400025"}', '9000000004', 'INS1004', 'ACTIVE', '2026-04-01 10:15:00', '2026-04-01 10:15:00'),
-(5, 'MRN000005', 'Amitabh Bachchan', '1942-10-11', 'MALE', '{"phone":"9000000005","email":"amitabh.b@email.com"}', '{"line1":"Jalsa Juhu","city":"Mumbai","state":"MH","zip":"400049"}', '9000000005', 'INS1005', 'ACTIVE', '2026-04-01 10:20:00', '2026-04-01 10:20:00'),
-(6, 'MRN000006', 'Rohan Gupta', '1995-03-12', 'MALE', '{"phone":"9000000006","email":"rohan.gupta@email.com"}', '{"line1":"56 Outer Ring Road","city":"Bengaluru","state":"KA","zip":"560103"}', '9000000006', 'INS1006', 'ACTIVE', '2026-04-01 10:25:00', '2026-04-01 10:25:00'),
-(7, 'MRN000007', 'Anjali Desai', '1990-09-08', 'FEMALE', '{"phone":"9000000007","email":"anjali.desai@email.com"}', '{"line1":"89 SG Road","city":"Ahmedabad","state":"GJ","zip":"380054"}', '9000000007', 'INS1007', 'ACTIVE', '2026-04-01 10:30:00', '2026-04-01 10:30:00'),
-(8, 'MRN000008', 'Vijay Mallya', '1955-12-18', 'MALE', '{"phone":"9000000008","email":"vijay.mallya@email.com"}', '{"line1":"UB City Tower","city":"Bengaluru","state":"KA","zip":"560001"}', '9000000008', 'INS1008', 'ACTIVE', '2026-04-01 10:35:00', '2026-04-01 10:35:00'),
-(9, 'MRN000009', 'Srinivas Murthy', '1968-07-22', 'MALE', '{"phone":"9000000009","email":"srinivas.m@email.com"}', '{"line1":"14 Jayanagar","city":"Bengaluru","state":"KA","zip":"560011"}', '9000000009', 'INS1009', 'ACTIVE', '2026-04-01 10:40:00', '2026-04-01 10:40:00'),
-(10, 'MRN000010', 'Kavitha Ram', '1985-02-14', 'FEMALE', '{"phone":"9000000010","email":"kavitha.ram@email.com"}', '{"line1":"23 Mylapore","city":"Chennai","state":"TN","zip":"600004"}', '9000000010', 'INS1010', 'ACTIVE', '2026-04-01 10:45:00', '2026-04-01 10:45:00');
+(1, 'MRN000001', 'priya', '1992-06-15', 'FEMALE', '{"phone":"9000000001","email":"priya@gmail.com"}', '{"line1":"12 Lake View","city":"Bengaluru","state":"KA","zip":"560001"}', '9000000001', 'INS1001', 'ACTIVE', '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
+(2, 'MRN000002', 'arjun', '1988-11-20', 'MALE', '{"phone":"9000000002","email":"arjun@gmail.com"}', '{"line1":"45 Green Park","city":"Hyderabad","state":"TS","zip":"500001"}', '9000000002', 'INS1002', 'ACTIVE', '2026-04-01 10:05:00', '2026-04-01 10:05:00'),
+(3, 'MRN000003', 'shaam', '1972-05-25', 'MALE', '{"phone":"9000000003","email":"shaam@gmail.com"}', '{"line1":"Film City Road","city":"Mumbai","state":"MH","zip":"400001"}', '9000000003', 'INS1003', 'ACTIVE', '2026-04-01 10:10:00', '2026-04-01 10:10:00'),
+(4, 'MRN000004', 'deepika', '1986-01-05', 'FEMALE', '{"phone":"9000000004","email":"deepika@gmail.com"}', '{"line1":"Prabhadevi Apt","city":"Mumbai","state":"MH","zip":"400025"}', '9000000004', 'INS1004', 'ACTIVE', '2026-04-01 10:15:00', '2026-04-01 10:15:00'),
+(5, 'MRN000005', 'ram', '1942-10-11', 'MALE', '{"phone":"9000000005","email":"ram@gmail.com"}', '{"line1":"Jalsa Juhu","city":"Mumbai","state":"MH","zip":"400049"}', '9000000005', 'INS1005', 'ACTIVE', '2026-04-01 10:20:00', '2026-04-01 10:20:00'),
+(6, 'MRN000006', 'rohan', '1995-03-12', 'MALE', '{"phone":"9000000006","email":"rohan@gmail.com"}', '{"line1":"56 Outer Ring Road","city":"Bengaluru","state":"KA","zip":"560103"}', '9000000006', 'INS1006', 'ACTIVE', '2026-04-01 10:25:00', '2026-04-01 10:25:00'),
+(7, 'MRN000007', 'seetha', '1990-09-08', 'FEMALE', '{"phone":"9000000007","email":"seetha@gmail.com"}', '{"line1":"89 SG Road","city":"Ahmedabad","state":"GJ","zip":"380054"}', '9000000007', 'INS1007', 'ACTIVE', '2026-04-01 10:30:00', '2026-04-01 10:30:00'),
+(8, 'MRN000008', 'vijay', '1955-12-18', 'MALE', '{"phone":"9000000008","email":"vijay@gmail.com"}', '{"line1":"UB City Tower","city":"Bengaluru","state":"KA","zip":"560001"}', '9000000008', 'INS1008', 'ACTIVE', '2026-04-01 10:35:00', '2026-04-01 10:35:00'),
+(9, 'MRN000009', 'sreenath', '1968-07-22', 'MALE', '{"phone":"9000000009","email":"sreenath@gmail.com"}', '{"line1":"14 Jayanagar","city":"Bengaluru","state":"KA","zip":"560011"}', '9000000009', 'INS1009', 'ACTIVE', '2026-04-01 10:40:00', '2026-04-01 10:40:00'),
+(10, 'MRN000010', 'geetha', '1985-02-14', 'FEMALE', '{"phone":"9000000010","email":"geetha@gmail.com"}', '{"line1":"23 Mylapore","city":"Chennai","state":"TN","zip":"600004"}', '9000000010', 'INS1010', 'ACTIVE', '2026-04-01 10:45:00', '2026-04-01 10:45:00');
 
 INSERT IGNORE INTO medication_master (med_id, code, name, formulation, strength, atc_code, controlled_flag, status) VALUES
 (1, 'MED001', 'Paracetamol', 'Tablet', '500mg', 'N02BE01', 0, 'ACTIVE'),
@@ -167,8 +177,8 @@ INSERT IGNORE INTO report (report_id, scope, parameters_json, metrics_json, gene
 (10, 'FINANCE', '{"startDate":"2026-05-16","endDate":"2026-05-31"}', '{"totalRevenue":210000}', 2, '2026-06-01 08:00:00', '/reports/finance-2026-05b.pdf');
 
 INSERT IGNORE INTO task (task_id, assigned_to_fk, related_entity_id, description, due_date, priority, created_at, completed_at, status) VALUES
-(1, 1, 'patient-1', 'Follow up on lab result for Priya Nair', '2026-04-12 18:00:00', 'HIGH', '2026-04-10 14:05:00', NULL, 'PENDING'),
-(2, 2, 'invoice-2', 'Verify insurance claim for Arjun Verma', '2026-04-15 17:00:00', 'MEDIUM', '2026-04-11 12:30:00', '2026-04-12 10:00:00', 'COMPLETED'),
+(1, 1, 'patient-1', 'Follow up on lab result for priya', '2026-04-12 18:00:00', 'HIGH', '2026-04-10 14:05:00', NULL, 'PENDING'),
+(2, 2, 'invoice-2', 'Verify insurance claim for arjun', '2026-04-15 17:00:00', 'MEDIUM', '2026-04-11 12:30:00', '2026-04-12 10:00:00', 'COMPLETED'),
 (3, 3, 'patient-3', 'Review skin patch test results', '2026-04-15 12:00:00', 'MEDIUM', '2026-04-12 10:15:00', NULL, 'PENDING'),
 (4, 4, 'patient-5', 'Schedule cardiac rehab session', '2026-04-18 15:00:00', 'HIGH', '2026-04-13 14:30:00', NULL, 'PENDING'),
 (5, 5, 'patient-7', 'Check patient tolerance to acne cream', '2026-04-20 10:00:00', 'LOW', '2026-04-14 09:25:00', NULL, 'PENDING'),
@@ -179,6 +189,6 @@ INSERT IGNORE INTO task (task_id, assigned_to_fk, related_entity_id, description
 (10, 10, 'invoice-9', 'Verify billing code correction', '2026-04-20 17:00:00', 'MEDIUM', '2026-04-15 13:00:00', NULL, 'PENDING');
 
 INSERT IGNORE INTO notification (notification_id, user_id, patient_id, message, category, channel, severity, status, created_at, read_at) VALUES
-(1, 1, 1, 'CRITICAL ALERT: Lab result for patient Priya Nair: TSH = 6.2 uIU/mL (High)', 'LAB_RESULT', 'PUSH', 'CRITICAL', 'UNREAD', '2026-04-12 15:00:00', NULL),
-(2, 1, 2, 'New appointment scheduled with patient Arjun Verma on 2026-04-11 11:00:00', 'APPOINTMENT', 'PUSH', 'INFO', 'UNREAD', '2026-04-10 17:05:00', NULL),
-(3, 7, 1, 'New prescription issued for patient Priya Nair: Paracetamol (1 tablet TID)', 'PRESCRIPTION', 'PUSH', 'INFO', 'UNREAD', '2026-04-10 09:20:00', NULL);
+(1, 1, 1, 'CRITICAL ALERT: Lab result for patient priya: TSH = 6.2 uIU/mL (High)', 'LAB_RESULT', 'PUSH', 'CRITICAL', 'UNREAD', '2026-04-12 15:00:00', NULL),
+(2, 1, 2, 'New appointment scheduled with patient arjun on 2026-04-11 11:00:00', 'APPOINTMENT', 'PUSH', 'INFO', 'UNREAD', '2026-04-10 17:05:00', NULL),
+(3, 7, 1, 'New prescription issued for patient priya: Paracetamol (1 tablet TID)', 'PRESCRIPTION', 'PUSH', 'INFO', 'UNREAD', '2026-04-10 09:20:00', NULL);
