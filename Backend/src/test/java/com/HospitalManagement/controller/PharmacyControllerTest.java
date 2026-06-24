@@ -71,7 +71,7 @@ class PharmacyControllerTest {
         pharmacyRequestDto = new PharmacyRequestDto(
                 null, null, null, null, null, null, null,
                 null, 20, null, null, null, null, null,
-                10L, 5L, 2L, null, null, "Dispense notes"
+                10L, 5L, 2L, null, "Dispense notes"
         );
     }
 

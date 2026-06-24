@@ -69,7 +69,7 @@ class MedicationMasterControllerTest {
         );
         pharmacyRequestDto = new PharmacyRequestDto(
                 1L, "MED-001", "Amoxicillin", "Capsule", "500mg", "J01CA04", false,
-                "BATCH-XYZ", 50, "CAPSULE", null, "Aisle-1", 10.0, null, null, null, null, null, null, null
+                "BATCH-XYZ", 50, "CAPSULE", null, "Aisle-1", 10.0, null, null, null, null, null, null
         );
     }
 

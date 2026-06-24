@@ -176,4 +176,86 @@ class ReportServiceTest {
         // Assert
         verify(reportRepository, times(1)).delete(report);
     }
+
+    @Test
+    @DisplayName("Should throw exception when creating report and logged-in user is not found")
+    void testCreateReportUserNotFound() {
+        // Arrange
+        Authentication authentication = mock(Authentication.class);
+        when(authentication.getName()).thenReturn("alice@hospital.com");
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        when(userRepository.findByEmail("alice@hospital.com")).thenReturn(Optional.empty());
+
+        // Act & Assert
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
+                () -> reportService.createReport(requestDto));
+        assertEquals("User not found with username: alice@hospital.com", exception.getMessage());
+        verify(reportRepository, never()).save(any(Report.class));
+    }
+
+    @Test
+    @DisplayName("Should throw exception when updating non-existent report")
+    void testUpdateReportNotFound() {
+        // Act & Assert
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
+                () -> reportService.updateReport(999L, requestDto));
+        assertEquals("Report not found with id: 999", exception.getMessage());
+        verify(reportRepository, never()).save(any(Report.class));
+    }
+
+    @Test
+    @DisplayName("Should throw exception when updating report and logged-in user is not found")
+    void testUpdateReportUserNotFound() {
+        // Arrange
+        Authentication authentication = mock(Authentication.class);
+        when(authentication.getName()).thenReturn("alice@hospital.com");
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        when(reportRepository.findById(10L)).thenReturn(Optional.of(report));
+        when(userRepository.findByEmail("alice@hospital.com")).thenReturn(Optional.empty());
+
+        // Act & Assert
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
+                () -> reportService.updateReport(10L, requestDto));
+        assertEquals("User not found with username: alice@hospital.com", exception.getMessage());
+        verify(reportRepository, never()).save(any(Report.class));
+    }
+
+    @Test
+    @DisplayName("Should throw exception when deleting non-existent report")
+    void testDeleteReportNotFound() {
+        // Arrange
+        when(reportRepository.findById(999L)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
+                () -> reportService.deleteReport(999L));
+        assertEquals("Report not found with id: 999", exception.getMessage());
+        verify(reportRepository, never()).delete(any(Report.class));
+    }
+
+    @Test
+    @DisplayName("Should default generatedAt to now when not specified in request during creation")
+    void testCreateReportDefaultGeneratedAt() {
+        // Arrange
+        Authentication authentication = mock(Authentication.class);
+        when(authentication.getName()).thenReturn("alice@hospital.com");
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        ReportRequestDto requestNoDate = new ReportRequestDto("OPD", "{}", "{}", null, "/reports/opd-10.pdf");
+
+        when(userRepository.findByEmail("alice@hospital.com")).thenReturn(Optional.of(currentUser));
+        when(reportRepository.save(any(Report.class))).thenAnswer(invocation -> {
+            Report r = invocation.getArgument(0);
+            assertNotNull(r.getGeneratedAt());
+            return r;
+        });
+
+        // Act
+        reportService.createReport(requestNoDate);
+
+        // Assert
+        verify(reportRepository, times(1)).save(any(Report.class));
+    }
 }

@@ -1,2 +1,6 @@
 2026-06-24 00:00:33.218 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - Attempting authentication for user with email: nasreen@clinicflow.com
 2026-06-24 00:00:36.901 [http-nio-8081-exec-6] INFO  c.H.service.AuthService - User authenticated successfully - Email: nasreen@clinicflow.com, Role: LAB_TECHNICIAN
+2026-06-24 08:17:37.431 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-24 08:29:03.854 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-24 08:33:04.533 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2026-06-24 08:34:37.618 [restartedMain] DEBUG c.H.config.AuthenticationFilter - Filter 'authenticationFilter' configured for use

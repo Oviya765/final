@@ -74,7 +74,7 @@ class InventoryControllerTest {
         pharmacyRequestDto = new PharmacyRequestDto(
                 2L, "MED-002", "Ibuprofen", "Oral", "200mg", "ATC-002", false,
                 "BATCH-123", 100, "TABLET", LocalDate.of(2027, 12, 31), "Ais-B",
-                1.50, InventoryStatus.IN_STOCK, null, null, null, null, null, null
+                1.50, InventoryStatus.IN_STOCK, null, null, null, null, null
         );
     }
 

@@ -1,0 +1,28 @@
+- [x] Create `AppointmentControllerTest.java` (11 tests)
+- [x] Create `AuthControllerTest.java` (5 tests)
+- [x] Create `NotificationControllerTest.java` (5 tests)
+- [x] Create `ServiceItemControllerTest.java` (3 tests)
+- [x] Create `NotificationServiceTest.java` (9 tests)
+- [x] Create `ServiceItemServiceTest.java` (3 tests)
+- [x] Rewrite/expand existing controller test files (~8-9 tests each):
+  - [x] `AdminUserControllerTest.java` (8 tests)
+  - [x] `PatientControllerTest.java` (9 tests)
+  - [x] `InventoryControllerTest.java` (9 tests)
+  - [x] `InvoiceControllerTest.java` (9 tests)
+  - [x] `LabControllerTest.java` (9 tests)
+  - [x] `MedicationMasterControllerTest.java` (9 tests)
+  - [x] `PaymentControllerTest.java` (9 tests)
+  - [x] `PharmacyControllerTest.java` (8 tests)
+  - [x] `ReportControllerTest.java` (9 tests)
+- [x] Rewrite/expand existing service test files (~10-13 tests each):
+  - [x] `AdminUserServiceTest.java` (12 tests)
+  - [x] `AuthServiceTest.java` (11 tests)
+  - [x] `JwtServiceTest.java` (8 tests)
+  - [x] `LabOrderServiceTest.java` (13 tests)
+  - [x] `LabResultServiceTest.java` (12 tests)
+  - [x] `MedicationMasterServiceTest.java` (11 tests)
+  - [x] `PatientServiceTest.java` (13 tests)
+  - [x] `PaymentServiceTest.java` (12 tests)
+  - [x] `ReportServiceTest.java` (11 tests)
+- [x] Compile and verify the tests pass successfully.
+- [x] Create walkthrough.md.

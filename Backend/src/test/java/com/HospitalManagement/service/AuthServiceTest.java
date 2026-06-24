@@ -6,6 +6,7 @@ import com.HospitalManagement.repository.UserRepository;
 import com.HospitalManagement.requestdto.AuthenticationRequest;
 import com.HospitalManagement.requestdto.RegisterRequest;
 import com.HospitalManagement.responsedto.AuthenticationResponse;
+import com.HospitalManagement.responsedto.UserResponseDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
